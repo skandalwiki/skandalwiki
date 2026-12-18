@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="МедиаАрхив — нейтральный справочный архив публичных медиаконфликтов: хронология, позиции сторон и ссылки на источники.">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231b1a18'/%3E%3Cpath d='M10 28V12l10 10 10-10v16' fill='none' stroke='%23f7f6f2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='10' r='3' fill='%23d9533f'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<title>МедиаАрхив — Хроника публичных медиаконфликтов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2;--surface:#ffffff;--wash:#f0efe9;--ink:#1b1a18;--ink-soft:#36342f;
+  --muted:#6b6962;--muted-strong:#52504a;--line:#e6e3db;--line-strong:#d4d0c5;
+  --accent:#c4402d;--accent-hover:#a53020;--accent-soft:#fbeae6;--accent-ink:#a33222;
+  --font-ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow-sm:0 1px 2px rgba(24,22,18,.04),0 6px 18px -10px rgba(24,22,18,.08);
+  --shadow-hover:0 24px 48px -20px rgba(24,22,18,.2),0 8px 20px -12px rgba(24,22,18,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:var(--paper);color:var(--ink);font:15.5px/1.6 var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body.cookie-visible{padding-bottom:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+img,svg{display:block;max-width:100%}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--wash);padding:2px 5px;border-radius:5px}
+::selection{background:var(--accent-soft);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;z-index:100;top:10px;left:12px;transform:translateY(-160%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s var(--ease)}
+.skip-link:focus{transform:translateY(0)}
+.container{width:min(100% - 48px,1280px);margin-inline:auto}
+
+.site-header{position:sticky;top:0;z-index:40;background:rgba(247,246,242,.84);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(214,210,199,.85)}
+.topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;min-height:48px}
+.brand:hover{color:var(--ink)}
+.brand:hover .brand-name{color:var(--accent-ink)}
+.brand-mark{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 3px 10px rgba(27,26,24,.14);transition:transform .25s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-4deg)}
+.brand-name{display:block;font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1.15;transition:color .2s}
+.brand-subtitle{display:block;color:var(--muted);font-size:11.5px;letter-spacing:0;margin-top:3px}
+.header-counter{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted-strong);padding:8px 15px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.header-counter strong{color:var(--ink);font-weight:600}
+.counter-sep{color:#b7b2a7;margin-inline:2px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#2b9a52;box-shadow:0 0 0 3px rgba(43,154,82,.13);flex:none}
+.header-actions{display:flex;align-items:center;gap:10px}
+.button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;background:transparent;padding:10px 17px;font-weight:600;font-size:14px;line-height:1.25;text-decoration:none;white-space:nowrap;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease),box-shadow .2s var(--ease)}
+.button svg{width:17px;height:17px;flex:none}
+.button:active{transform:scale(.98)}
+.button-primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.button-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+.button-accent,.button-donate{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 20px -10px rgba(196,64,45,.55)}
+.button-accent:hover,.button-donate:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff;transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(165,48,32,.5)}
+.button-outline{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.button-outline:hover,.button:hover{background:var(--wash);border-color:var(--line-strong);color:var(--ink)}
+.text-button{min-height:40px;border:0;background:transparent;padding:6px 2px;font-size:14px;font-weight:500;color:var(--muted-strong);text-decoration:none;transition:color .2s}
+.text-button:hover{color:var(--accent-ink)}
+.header-about{padding-inline:10px;color:var(--ink-soft);font-weight:500}
+.support-short{display:none}
+
+.hero{position:relative;padding:46px 0 40px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 65% 60% at 8% 0%,rgba(196,64,45,.065),transparent 70%)}
+.hero-inner{max-width:940px}
+.kicker,.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:20px}
+.eyebrow::before{content:"";width:24px;height:1.5px;background:var(--accent);border-radius:2px}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:600;letter-spacing:-.035em;line-height:1.06;max-width:15ch}
+.hero-description{font-size:clamp(16.5px,1.65vw,19px);line-height:1.58;color:var(--muted-strong);max-width:880px;margin-top:20px}
+.hero-lead{color:var(--ink);font-weight:500}
+.search-field{position:relative;max-width:880px;margin-top:32px}
+.search-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.search-field label{display:block;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-strong)}
+.search-label-hint{font-size:12px;color:var(--muted)}
+.search-control{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:6px 10px 6px 20px;min-height:64px;box-shadow:0 12px 30px -20px rgba(24,22,18,.2);transition:border-color .2s,box-shadow .2s}
+.search-control>svg{width:21px;height:21px;color:var(--muted)}
+.search-control input{width:100%;min-width:0;border:0;background:transparent;outline:0;font:400 17px/1.4 var(--font-ui);padding:12px 0;color:var(--ink)}
+.search-control input::placeholder{color:#8d8a82;opacity:1}
+.search-control input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search-control:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(196,64,45,.11),0 14px 32px -20px rgba(24,22,18,.22)}
+.search-actions{display:flex;align-items:center;gap:4px}
+.search-kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--paper);color:var(--muted);font:500 12px/1 var(--font-ui)}
+.search-control.has-value .search-kbd{display:none}
+.clear-search{width:40px;height:40px;border:0;background:transparent;display:grid;place-items:center;border-radius:10px;color:var(--muted)}
+.clear-search:hover{background:var(--wash);color:var(--ink)}
+.clear-search svg{width:18px;height:18px}
+.quick-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.quick-tags-label{font-size:12.5px;color:var(--muted);margin-right:4px}
+.quick-tag{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.76);font-size:12.5px;font-weight:500;color:var(--ink-soft);transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.quick-tag .hash{color:#a39f95;font-weight:400}
+.quick-tag:hover{border-color:var(--accent);color:var(--accent-ink);background:#fff;transform:translateY(-1px)}
+.quick-tag[aria-pressed="true"]{background:var(--accent-soft);border-color:#e7b3a8;color:var(--accent-ink)}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line);max-width:880px;font-size:13px;color:var(--muted)}
+.hero-meta-item{display:inline-flex;align-items:baseline;gap:6px}
+.hero-meta-item strong{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.hero-policy-link{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted-strong);text-decoration:underline;text-decoration-color:#c9c5ba;text-underline-offset:4px;background:none;border:0;padding:4px 0}
+.hero-policy-link:hover{color:var(--accent-ink);text-decoration-color:var(--accent)}
+
+.toolbar-wrap{padding-top:30px}
+.toolbar{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-button{min-height:42px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:9px 15px;font-size:13px;font-weight:500;color:var(--ink-soft);white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.filter-button:hover{border-color:#b8b3a8;transform:translateY(-1px)}
+.filter-button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filter-count{font-size:11px;font-weight:600;line-height:1;padding:4px 7px;border-radius:999px;background:var(--wash);color:var(--muted)}
+.filter-button[aria-pressed="true"] .filter-count{background:rgba(255,255,255,.16);color:#fff}
+
+.archive-layout{display:block;padding:24px 0 72px;scroll-margin-top:110px}
+.records-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.section-kicker{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.records-head h2{font-family:var(--font-display);font-size:clamp(28px,3vw,38px);font-weight:600;letter-spacing:-.025em}
+.records-status{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.result-count{white-space:nowrap}
+.reset-button{min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent-ink);font-size:12px;font-weight:600}
+.reset-button:hover{border-color:var(--accent)}
+.records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.record-card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease)}
+.record-card:hover{transform:translateY(-5px);border-color:#cfc9bc;box-shadow:var(--shadow-hover)}
+.record-card:has(.card-open:focus-visible){border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,64,45,.12),var(--shadow-hover)}
+.card-body{padding:20px 22px 18px;display:flex;flex-direction:column;flex:1;min-width:0}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-size:12px;color:var(--muted)}
+.card-index{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#928e85}
+.card-date{font-weight:500;white-space:nowrap}
+.card-person{display:flex;align-items:center;gap:13px;min-width:0}
+.avatar{width:52px;height:52px;flex:none;border-radius:14px;overflow:hidden;border:1px solid rgba(27,26,24,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.avatar svg{width:100%;height:100%}
+.card-person-text{min-width:0}
+.card-title{font-family:var(--font-display);font-size:23px;font-weight:600;line-height:1.18;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.card-field{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
+.status{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:28px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--status-dot);flex:none}
+.status-green{background:#e7f5ec;color:#1f6b3b;--status-dot:#2b9a52}
+.status-red{background:#fdecea;color:#a52c21;--status-dot:#d94638}
+.status-orange{background:#fff2de;color:#92500f;--status-dot:#e38b1d}
+.status-gray{background:#eeede9;color:#4f4e49;--status-dot:#85827a}
+.detail-chip{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fcfbf9;color:var(--muted-strong);font-size:11px;font-weight:500;line-height:1.3}
+.card-event{font-weight:600;font-size:14.5px;line-height:1.45;color:var(--ink);margin-top:14px}
+.card-summary{font-size:14px;line-height:1.6;color:var(--muted-strong);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 14px 22px;border-top:1px solid var(--line);background:#fdfcf9;margin-top:auto}
+.card-sources{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.4;color:var(--muted);min-width:0}
+.card-sources>svg{width:15px;height:15px;flex:none;color:#979389}
+.sources-sep{color:#bab6ad;padding-inline:2px}
+.card-open{position:relative;z-index:1;width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--ink);transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--ease)}
+.card-open::after{content:"";position:absolute;inset:0;border-radius:50%}
+.card-open svg{width:17px;height:17px;transition:transform .25s var(--ease)}
+.record-card:hover .card-open{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateX(2px)}
+.card-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.foreign-agent{border:1px solid #dccfa9;padding:11px 12px;background:#fcfaf3;border-radius:11px;font-size:11.5px;line-height:1.5;color:var(--ink-soft);margin-top:14px}
+.foreign-agent strong{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;color:#6e5314}
+.foreign-agent small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.dialog-body .foreign-agent{font-size:12.5px;padding:14px 16px;margin:0 0 26px}
+.dialog-body .foreign-agent strong{font-size:11px}
+.dialog-body .foreign-agent small{font-size:11.5px}
+.empty-state{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:48px 32px;text-align:left}
+.empty-state h3{font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:10px}
+.empty-state p{color:var(--muted);max-width:55ch;margin-bottom:22px}
+
+.editorial-strip{padding-bottom:80px}
+.editorial-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px 36px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:36px;align-items:start;box-shadow:var(--shadow-sm)}
+.editorial-card h2{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+.editorial-card p{font-size:14px;line-height:1.65;color:var(--muted-strong)}
+.editorial-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.editorial-actions .button{min-height:40px;padding:8px 14px;font-size:13px}
+.principles{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.principles li{padding:18px 16px;background:var(--paper);border:1px solid var(--line);border-radius:15px;font-size:12.5px;line-height:1.55;color:var(--muted-strong)}
+.principles strong{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+
+.site-footer{background:#1b1a18;color:#f5f3ee;padding:56px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:64px}
+.footer-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:27px;font-weight:600;letter-spacing:-.02em;margin-bottom:14px}
+.footer-brand svg{width:32px;height:32px}
+.footer-copy{max-width:58ch;color:#c9c6be;font-size:13.5px;line-height:1.7}
+.footer-nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.footer-nav .text-button,.footer-nav a.footer-link{color:#dedbd4;text-align:left;text-decoration:none;padding:7px 0;min-height:36px;font-size:14px;transition:color .2s,transform .2s var(--ease)}
+.footer-nav .text-button:hover,.footer-nav a.footer-link:hover{color:#fff;transform:translateX(3px)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:22px;color:#9d9a92;font-size:12px}
+
+.dialog{width:min(780px,calc(100% - 32px));max-height:min(90dvh,900px);border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 32px 80px -20px rgba(0,0,0,.36);padding:0;overflow:hidden}
+.dialog[open]{display:flex;flex-direction:column;animation:dialog-in .22s var(--ease)}
+.dialog::backdrop{background:rgba(24,22,18,.55);backdrop-filter:blur(4px)}
+.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:14px 24px;background:rgba(247,246,242,.96);flex:none}
+.dialog-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dialog-close{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);transition:background-color .2s,border-color .2s}
+.dialog-close:hover{background:var(--wash);border-color:var(--line-strong)}
+.dialog-close svg{width:18px;height:18px}
+.dialog-body{overflow-y:auto;overscroll-behavior:contain;padding:30px 40px 40px}
+.dialog-body h2{font-family:var(--font-display);font-size:clamp(29px,4vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.14;margin-bottom:10px}
+.dialog-body h3{font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:-.015em;margin:28px 0 10px;line-height:1.25}
+.dialog-body p{font-size:15px;line-height:1.7;color:var(--ink-soft);margin-bottom:12px}
+.dialog-body ul:not(.source-list),.dialog-body ol:not(.timeline){margin:0 0 18px 22px;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+.dialog-body li+li{margin-top:7px}
+.article-back{display:none}
+.legal-version{font-size:12.5px;color:var(--muted);margin-bottom:22px}
+.callout{background:#f0efe9;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:15px 18px;margin:20px 0}
+.callout p{font-size:13.5px;line-height:1.65;margin:0}
+.callout p+p{margin-top:9px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.form-field{display:grid;gap:6px;min-width:0}
+.form-field-full{grid-column:1/-1}
+.form-field label,.field-label{font-size:13px;font-weight:600;color:var(--ink)}
+.form-field input,.form-field textarea,.form-field select{width:100%;min-height:46px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);padding:10px 13px;font-size:15px;color:var(--ink)}
+.form-field textarea{min-height:150px;resize:vertical;line-height:1.55}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--accent);outline:3px solid rgba(196,64,45,.12)}
+.form-hint{font-size:12px;color:var(--muted)}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.appeal-result{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}
+.appeal-result h3{margin-top:0}
+.appeal-result pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:280px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0 16px}
+
+.dialog.dialog-article{inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;background:var(--paper);box-shadow:none;overflow-y:auto;overscroll-behavior:contain;padding:0}
+.dialog.dialog-article[open]{display:block;animation:article-in .24s var(--ease)}
+.dialog-article::backdrop{background:var(--paper);backdrop-filter:none}
+.dialog-article .dialog-header{position:sticky;z-index:20;top:0;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px max(24px,calc((100% - 820px)/2));background:rgba(247,246,242,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.article-back{align-items:center;gap:8px;min-height:42px;border:0;border-radius:10px;background:transparent;padding:8px 14px;margin-left:-14px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;white-space:nowrap;transition:background-color .2s,color .2s}
+.article-back:hover{background:#eae8e1;color:var(--accent-ink)}
+.dialog-article .article-back{display:inline-flex}
+.dialog-article .dialog-label{display:block;font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}
+.dialog-article .dialog-body{width:min(100% - 48px,820px);margin:0 auto;padding:48px 0 96px;overflow:visible;overscroll-behavior:auto}
+.article-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.article-eyebrow span+span{color:var(--muted);font-weight:500}
+.dialog-body .article-title{font-family:var(--font-display);font-size:clamp(38px,5.4vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.035em;max-width:20ch;margin:0 0 16px;color:var(--ink)}
+.article-deck{font-size:clamp(18px,2.2vw,22px);line-height:1.48;color:var(--ink-soft);max-width:38ch;margin:0 0 24px;font-weight:400}
+.article-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 28px;font-size:13px;color:var(--muted)}
+.meta-chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 11px;background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--ink-soft);font-size:12.5px;font-weight:500}
+.meta-chip svg{width:14px;height:14px;color:var(--muted);flex:none}
+.article-meta .status{min-height:32px;padding:5px 12px;font-size:12px}
+.article-rule{height:1px;background:var(--line-strong);margin:0 0 38px}
+.article-section{margin-bottom:46px}
+.article-section>h3,.dialog-body .article-section>h3{font-family:var(--font-display);font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 18px;color:var(--ink)}
+.essence-list p{font-size:16.5px;line-height:1.78;color:var(--ink-soft);margin:0 0 16px}
+.essence-list p:last-child{margin-bottom:0}
+.essence-list p.dropcap::first-letter{float:left;font-family:var(--font-display);font-size:60px;font-weight:600;line-height:.82;padding:7px 11px 0 0;color:var(--ink)}
+.timeline{list-style:none;position:relative;margin:6px 0 0;padding:0}
+.timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:16px;width:2px;background:#e4d6cf;border-radius:2px}
+.timeline li{position:relative;display:block;padding:0 0 28px 34px;border:0}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--paper)}
+.timeline li:first-child::before{background:var(--accent)}
+.timeline time{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;color:var(--accent-ink);margin-bottom:6px}
+.timeline p{font-size:15.5px;line-height:1.68;color:var(--ink-soft);margin:0;max-width:68ch}
+.position-box{position:relative;background:#fffdf9;border:1px solid #eee2d7;border-left:4px solid var(--accent);border-radius:0 20px 20px 0;padding:26px 30px 26px;box-shadow:0 16px 36px -28px rgba(90,40,25,.28);overflow:hidden}
+.position-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.position-head svg{width:24px;height:24px;color:var(--accent);flex:none}
+.position-box h3,.dialog-body .position-box h3{font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.015em;margin:0;color:var(--ink)}
+.position-box blockquote{margin:0;padding:0}
+.position-box blockquote p{font-family:var(--font-display);font-style:italic;font-size:18.5px;line-height:1.68;color:var(--ink);margin:0 0 14px;max-width:none}
+.position-box blockquote p:last-child{margin-bottom:0}
+.primary-source{display:flex;align-items:flex-start;gap:18px;max-width:none;background:var(--wash);border:1px solid #e2dfd6;border-radius:20px;padding:26px 28px}
+.primary-source-icon{width:50px;height:50px;flex:none;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.primary-source-icon svg{width:23px;height:23px}
+.primary-source-content{flex:1;min-width:0}
+.primary-source-title,.dialog-body .primary-source-title{font-family:var(--font-ui);font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 9px;color:var(--ink);line-height:1.35}
+.primary-source p{font-size:14.5px;line-height:1.68;color:var(--ink-soft);margin:0}
+.primary-source-link{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:16px;min-height:42px;padding:9px 15px;border-radius:10px;background:var(--surface);border:1px solid var(--line-strong);font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s,transform .2s var(--ease)}
+.primary-source-link span{overflow-wrap:anywhere}
+.primary-source-link svg{width:15px;height:15px;flex:none}
+.primary-source-link:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
+.primary-source-unavailable{display:block;font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:12px}
+.sources-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:18px}
+.sources-head h3{margin:0}
+.sources-count{font-size:13px;color:var(--muted)}
+.source-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}
+.source-list li{display:block;padding:0;border:0;margin:0}
+.source-card{display:flex;flex-direction:column;height:100%;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:15px;text-decoration:none;transition:border-color .2s,transform .22s var(--ease),box-shadow .22s var(--ease)}
+.source-card:hover{border-color:#bfb9ac;transform:translateY(-2px);box-shadow:var(--shadow-sm);color:inherit}
+.source-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.source-outlet{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);min-width:0}
+.outlet-mark{width:24px;height:24px;flex:none;border-radius:7px;background:var(--wash);display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:var(--accent-ink)}
+.source-ext{width:15px;height:15px;flex:none;color:#a5a198;transition:color .2s,transform .2s}
+.source-card:hover .source-ext{color:var(--accent);transform:translate(1px,-1px)}
+.source-title-text{font-size:14px;line-height:1.52;color:var(--ink-soft);font-weight:400;margin-bottom:12px;overflow-wrap:anywhere}
+.source-card-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-top:auto;font-size:11.5px;color:var(--muted)}
+.article-note{display:flex;align-items:flex-start;gap:12px;background:#f0efe9;border-radius:14px;padding:16px 18px;margin-top:36px}
+.article-note svg{width:18px;height:18px;flex:none;color:var(--muted);margin-top:2px}
+.article-note p{font-size:13px;line-height:1.62;color:var(--muted);margin:0}
+.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.article-end-back{display:flex;justify-content:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.article-end-back .text-button{color:var(--muted-strong);font-weight:500}
+
+.toast{position:fixed;z-index:120;left:50%;bottom:24px;transform:translate(-50%,16px);display:flex;align-items:center;gap:9px;max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 14px 34px -10px rgba(0,0,0,.35);font-size:13.5px;font-weight:500;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s var(--ease)}
+.toast::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;flex:none;border-radius:50%;background:#35a166;color:#fff;font-size:11px;font-weight:700}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+.cookie-banner{position:relative;z-index:1;width:100%;background:#eeece6;border-bottom:1px solid var(--line);padding:11px 0}
+.cookie-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cookie-copy{font-size:12.5px;line-height:1.45;color:var(--muted-strong);flex:1;min-width:0}
+.cookie-copy strong{display:inline;font-size:12.5px;color:var(--ink);margin-right:8px}
+.cookie-copy .text-button{min-height:28px;padding:0 2px;font-size:12.5px;color:var(--accent-ink);margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.cookie-banner .button{flex:none;min-height:36px;padding:7px 16px;border-radius:9px;font-size:12.5px}
+
+@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes article-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:1140px){
+  .records{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-counter{font-size:12px;padding-inline:12px}
+  .brand-subtitle{display:none}
+}
+@media (max-width:980px){
+  html{scroll-padding-top:124px}
+  .topbar{flex-wrap:wrap;gap:8px 16px;padding:11px 0 10px;min-height:0}
+  .brand{order:1}
+  .header-actions{order:2;margin-left:auto}
+  .header-counter{order:3;width:100%;justify-content:center;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 0 0;font-size:12px}
+  .header-about{display:none}
+  .hero{padding-top:42px}
+  .editorial-card{grid-template-columns:1fr;gap:24px}
+  .archive-layout{scroll-margin-top:128px}
+}
+@media (max-width:760px){
+  .container{width:min(100% - 32px,1280px)}
+  .brand-mark{width:36px;height:36px;border-radius:10px}
+  .brand-name{font-size:17px}
+  .button-donate{min-height:40px;padding:8px 13px;font-size:13px;border-radius:10px}
+  .button-donate svg{width:15px;height:15px}
+  .hero{padding:34px 0 30px}
+  h1{font-size:clamp(34px,10.5vw,46px);line-height:1.08}
+  .hero-description{font-size:16px;line-height:1.58;margin-top:16px}
+  .eyebrow{font-size:10.5px;letter-spacing:.1em;margin-bottom:14px;align-items:flex-start}
+  .eyebrow::before{margin-top:6px;flex:none}
+  .search-field{margin-top:24px}
+  .search-label-hint{display:none}
+  .search-control{min-height:58px;padding-left:16px;border-radius:14px;gap:10px}
+  .search-control input{font-size:16px;padding:10px 0}
+  .search-kbd{display:none}
+  .quick-tags{gap:7px}
+  .quick-tags-label{width:100%;margin-bottom:2px}
+  .quick-tag{min-height:34px;padding:6px 11px;font-size:12px}
+  .hero-meta{gap:10px 18px;margin-top:24px;padding-top:18px;font-size:12px}
+  .hero-meta-item strong{font-size:14px}
+  .hero-policy-link{margin-left:0}
+  .toolbar-wrap{padding-top:22px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filter-button{flex:0 0 auto;min-height:40px;font-size:12.5px;padding:8px 13px}
+  .archive-layout{padding:14px 0 52px;scroll-margin-top:128px}
+  .records-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:18px}
+  .records-status{justify-content:flex-start}
+  .records{grid-template-columns:1fr;gap:16px}
+  .card-body{padding:18px 18px 16px}
+  .card-title{font-size:22px}
+  .card-footer{padding:12px 14px 12px 18px}
+  .card-open::after{inset:0}
+  .editorial-strip{padding-bottom:52px}
+  .editorial-card{padding:24px 20px;border-radius:20px}
+  .principles{grid-template-columns:1fr;gap:10px}
+  .principles li{padding:14px 15px}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .site-footer{padding:40px 0 26px}
+  .footer-bottom{flex-direction:column;gap:8px}
+  .dialog{width:calc(100% - 16px);max-height:92dvh;border-radius:16px}
+  .dialog-header{padding:12px 16px}
+  .dialog-body{padding:24px 20px 30px}
+  .form-grid{grid-template-columns:1fr;gap:14px}
+  .form-field-full,.form-actions,.appeal-result{grid-column:1}
+  .form-actions .button{width:100%}
+  .form-field input,.form-field textarea,.form-field select{font-size:16px}
+  .dialog-article .dialog-header{min-height:60px;padding:9px 12px}
+  .dialog-article .dialog-label{display:none}
+  .article-back{font-size:13.5px;padding:8px 10px;margin-left:0;min-height:40px}
+  .dialog-article .dialog-body{width:calc(100% - 32px);padding:28px 0 64px}
+  .article-section{margin-bottom:36px}
+  .essence-list p{font-size:16px;line-height:1.72}
+  .essence-list p.dropcap::first-letter{font-size:50px}
+  .timeline li{padding-left:30px;padding-bottom:24px}
+  .position-box{padding:20px 18px;border-radius:0 16px 16px 0}
+  .position-box h3,.dialog-body .position-box h3{font-size:20px}
+  .position-box blockquote p{font-size:17px;line-height:1.62}
+  .primary-source{flex-direction:row;gap:12px;padding:18px 16px;border-radius:16px}
+  .primary-source-icon{width:40px;height:40px;border-radius:11px}
+  .primary-source-icon svg{width:20px;height:20px}
+  .primary-source-link{width:100%;justify-content:space-between;white-space:normal}
+  .source-list{grid-template-columns:1fr}
+  .article-actions{flex-direction:column}
+  .article-actions .button{width:100%;white-space:normal;text-align:center;min-height:48px}
+  .cookie-banner{padding:10px 0}
+  .cookie-inner{gap:12px}
+  .cookie-copy{font-size:11.5px;line-height:1.42}
+  .cookie-copy strong{font-size:11.5px;margin-right:4px}
+  .cookie-copy .text-button{font-size:11.5px;margin-left:4px}
+  .cookie-banner .button{min-height:36px;padding:7px 13px;font-size:12px}
+}
+@media (max-width:360px){
+  .support-full{display:none}
+  .support-short{display:inline}
+  .brand-name{font-size:16px}
+  .header-counter{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.site-header,.toolbar-wrap,.editorial-strip,.site-footer,.cookie-banner,.dialog-header,.article-actions,.article-end-back,.toast{display:none!important}.hero{padding:20px 0}.archive-layout{display:block;padding:20px 0}.records{display:block}.record-card{break-inside:avoid;margin-bottom:24px;box-shadow:none}.dialog[open]{position:static;width:100%;max-height:none;box-shadow:none}.dialog-body{overflow:visible;padding:0}}
+</style>
+</head>
+<body class="cookie-visible">
+<a class="skip-link" href="#archive">Перейти к материалам</a>
+<header class="site-header" id="top">
+  <div class="container topbar">
+    <a class="brand" href="#top" aria-label="МедиаАрхив — на главную">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#1b1a18"/>
+        <path d="M10 28V12l10 10 10-10v16" stroke="#f7f6f2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="30" cy="10" r="3" fill="#d9533f"/>
+      </svg>
+      <span><span class="brand-name">МедиаАрхив</span><span class="brand-subtitle">Независимый справочный архив</span></span>
+    </a>
+    <div class="header-counter" aria-label="Сведения о базе архива">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>В архиве: <strong id="header-record-count">17</strong> <span id="header-record-noun">записей</span><span class="counter-sep" aria-hidden="true">·</span>Обновлено: декабрь 2026</span>
+    </div>
+    <div class="header-actions">
+      <button class="text-button header-about" type="button" data-open="editorial">О проекте</button>
+      <a class="button button-donate" href="https://www.donationalerts.com/" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект на DonationAlerts" title="Добровольная поддержка проекта на DonationAlerts">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.8-7.5 10.2-7.5 10.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 11.5h2l1.2-2 1.6 4 1.2-2h1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="support-full">Поддержать проект</span><span class="support-short">Поддержать</span>
+      </a>
+    </div>
+  </div>
+</header>
+<aside class="cookie-banner" id="cookie-banner" aria-label="Уведомление об использовании технических cookies">
+  <div class="container cookie-inner">
+    <div class="cookie-copy"><strong>Технические cookies</strong>Используются только для сохранения этого согласия и локальных настроек. Аналитики и рекламных идентификаторов нет.<button class="text-button" type="button" data-open="privacy">Подробнее</button></div>
+    <button class="button button-primary" id="accept-cookies" type="button">Принять</button>
+  </div>
+</aside>
+<main>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="eyebrow">Открытые источники · позиции сторон · хронология</p>
+        <h1 id="page-title">Хроника публичных медиаконфликтов</h1>
+        <p class="hero-description"><span class="hero-lead">Независимая хроника публичных медиаконфликтов с опорой на первоисточники.</span> Хронология, позиции сторон и проверяемые ссылки СМИ.</p>
+        <div class="search-field" role="search">
+          <div class="search-label-row"><label for="search">Поиск по архиву</label><span class="search-label-hint">Имя, событие, статус или название издания</span></div>
+          <div class="search-control">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="search" type="search" autocomplete="off" placeholder="Например, Джарахов, отмена концертов или РБК…" aria-describedby="search-hint">
+            <div class="search-actions">
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button class="clear-search" id="clear-search" type="button" aria-label="Очистить поиск" hidden>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <span id="search-hint" class="sr-only">Введите имя персоны, тему события или издание. Нажатие клавиши / на странице переводит фокус в поиск.</span>
+        </div>
+        <div class="quick-tags" aria-label="Быстрые поисковые запросы">
+          <span class="quick-tags-label">Быстрый поиск:</span>
+          <button class="quick-tag" type="button" data-quick-tag="Декабрь 2026" aria-pressed="false"><span class="hash" aria-hidden="true">#</span>Декабрь 2026</button>
+          <button class="quick-tag" type="button" data-quick-tag="Отмена концертов" aria-pressed="false"><span class="hash" aria-hidden="true">#</span>Отмена концертов</button>
+          <button class="quick-tag" type="button" data-quick-tag="Потеря контрактов" aria-pressed="false"><span class="hash" aria-hidden="true">#</span>Потеря контрактов</button>
+          <button class="quick-tag" type="button" data-quick-tag="Официальные извинения" aria-pressed="false"><span class="hash" aria-hidden="true">#</span>Официальные извинения</button>
+        </div>
+        <div class="hero-meta">
+          <span class="hero-meta-item"><strong id="total-records">17</strong><span>записей в базе</span></span>
+          <span class="hero-meta-item"><strong id="total-sources">0</strong><span>публикаций СМИ</span></span>
+          <span>Редакционный срез: 18 декабря 2026</span>
+          <button class="hero-policy-link" type="button" data-open="editorial">Дисклеймер и правовая информация</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar-wrap" aria-label="Фильтры архива">
+    <div class="container toolbar">
+      <div class="filters" role="group" aria-label="Фильтр по статусу события">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Все <span class="filter-count">17</span></button>
+        <button class="filter-button" type="button" data-filter="resolved" aria-pressed="false">Официальные извинения <span class="filter-count">5</span></button>
+        <button class="filter-button" type="button" data-filter="discussion" aria-pressed="false">В процессе обсуждения <span class="filter-count">6</span></button>
+        <button class="filter-button" type="button" data-filter="legal" aria-pressed="false">Юридические последствия <span class="filter-count">1</span></button>
+        <button class="filter-button" type="button" data-filter="review" aria-pressed="false">Проверки и реестры <span class="filter-count">3</span></button>
+        <button class="filter-button" type="button" data-filter="professional" aria-pressed="false">Контракты и мероприятия <span class="filter-count">2</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container archive-layout" id="archive">
+    <section aria-labelledby="records-title">
+      <div class="records-head">
+        <div><p class="section-kicker">Открытый каталог</p><h2 id="records-title">Картотека событий</h2></div>
+        <div class="records-status"><span class="result-count" id="result-count" role="status" aria-live="polite">Показано 17 материалов</span><button class="reset-button" id="toolbar-reset" type="button" data-reset-filters hidden>Сбросить</button></div>
+      </div>
+      <div class="records" id="records"></div>
+      <noscript><p>Для поиска и чтения материалов включите JavaScript. Исходные данные и ссылки находятся в JS-массиве этого файла.</p></noscript>
+    </section>
+  </div>
+
+  <section class="editorial-strip" aria-labelledby="principles-title">
+    <div class="container">
+      <div class="editorial-card">
+        <div>
+          <p class="section-kicker">Редакционная позиция</p>
+          <h2 id="principles-title">Как читать архив</h2>
+          <p>Публикация описывает общественную дискуссию, а не устанавливает вину. Сообщения СМИ, заявления участников и судебные решения разграничены.</p>
+          <div class="editorial-actions">
+            <button class="button button-outline" type="button" data-open="correction">Предложить правку</button>
+            <button class="text-button" type="button" data-open="editorial">О проекте и дисклеймер</button>
+          </div>
+        </div>
+        <ul class="principles">
+          <li><strong>Проверяемость</strong>Каждый материал содержит датированные ссылки на открытые публикации.</li>
+          <li><strong>Право на ответ</strong>Позиция персоны вынесена в отдельный раздел; официальный комментарий может быть добавлен.</li>
+          <li><strong>Статус без оценки</strong>«Исчерпан» обозначает завершение публичного эпизода, но не обязательно примирение сторон.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f7f6f2"/><path d="M10 28V12l10 10 10-10v16" stroke="#1b1a18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="10" r="3" fill="#c4402d"/></svg>
+          <span>МедиаАрхив — Хроника резонансов</span>
+        </div>
+        <p class="footer-copy">Некоммерческий по формату справочный архив открытых данных. Проект не является СМИ, не выносит обвинений и категорически выступает против травли, буллинга, угроз и публикации персональных данных.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Правовая информация и обратная связь">
+        <button class="text-button" type="button" data-open="editorial">Дисклеймер и редакционная политика</button>
+        <button class="text-button" type="button" data-open="privacy">Политика конфиденциальности и обработка данных</button>
+        <button class="text-button" type="button" data-open="correction">Предложить правку / Официальный комментарий</button>
+        <button class="text-button" type="button" data-open="donation">Поддержать развитие архива</button>
+        <a class="footer-link" href="https://www.donationalerts.com/" target="_blank" rel="noopener noreferrer">DonationAlerts — прямая ссылка ↗</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 МедиаАрхив. Автономная справочная версия.</span><span>Фотографии не используются · SVG-аватары созданы программно</span></div>
+  </div>
+</footer>
+
+<dialog class="dialog" id="modal" aria-labelledby="modal-title">
+  <div class="dialog-header">
+    <button class="article-back" type="button" data-close>← Вернуться в архив</button>
+    <span class="dialog-label" id="modal-label">МедиаАрхив</span>
+    <button class="dialog-close" type="button" data-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body" id="modal-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const STATUS = {
+  resolved: "Извинения / завершённые эпизоды",
+  discussion: "В процессе обсуждения",
+  legal: "Юридические последствия",
+  review: "Проверки и реестры",
+  professional: "Контракты и мероприятия"
+};
+
+const people = [
+  {
+    id: "eldar-dzharakhov-2026",
+    name: "Эльдар Джарахов",
+    initials: "ЭД",
+    field: "Видеоблогер, музыкант",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Архивный выпуск «Зашкварных историй» и реакция рекламодателей",
+    status: "resolved",
+    statusLabel: "Официальные извинения / Потеря контрактов",
+    isForeignAgent: false,
+    summary: "Общественный резонанс вокруг архивного выпуска интернет-шоу и отказ ряда крупных брендов от рекламного сотрудничества.",
+    essence: [
+      "В начале декабря 2026 года в социальных сетях повторно распространился фрагмент новогоднего выпуска «Зашкварных историй» 2018 года. Рассказ Джарахова вызвал критику: обсуждение касалось вопроса о согласии участницы описанных событий и допустимости подачи такой истории в развлекательном формате.",
+      "По сообщениям РБК, «Альфа-банк» и «Детский мир» убрали рекламные материалы с артистом, а Ассоциация блогеров и агентств отнесла его к категории инфлюенсеров с репутационными рисками. Это решения компаний и отраслевой ассоциации, а не судебные акты или доказательства нарушения закона."
+    ],
+    timeline: [
+      { date: "30 декабря 2018", text: "На канале «КЛИККЛАК» вышел новогодний выпуск второго сезона «Зашкварных историй»; впоследствии оригинал был скрыт авторами канала." },
+      { date: "1 декабря 2026", text: "Forbes опубликовал позицию Джарахова: он не согласился с обвинениями в сексуализированном насилии и заявил, что рассказ был приукрашен и искажён ради шоу." },
+      { date: "Начало декабря 2026", text: "Фрагмент выпуска получил широкое распространение. Джарахов публично извинился, а бренды начали пересматривать рекламное сотрудничество." },
+      { date: "14 декабря 2026", text: "РБК обобщил сообщения об удалении рекламы и включении артиста в «коричневую зону» отраслевого перечня АБА." }
+    ],
+    position: [
+      "Джарахов принёс публичные извинения перед аудиторией. Одновременно он отверг обвинения в сексуализированном насилии и пояснил, что история была преувеличена ради формата шоу.",
+      "Архив разграничивает извинения за высказывание и отрицание предъявленных обвинений: одно не отменяет другое, а пересказ эпизода не является установлением обстоятельств описанных событий."
+    ],
+    primarySource: {
+      description: "Новогодний выпуск второго сезона шоу «Зашкварные истории» на канале «КЛИККЛАК», опубликованный 30 декабря 2018 года. Оригинальный ролик скрыт авторами; ссылка ведёт на официальный плейлист канала, а не на копию выпуска.",
+      url: "https://www.youtube.com/playlist?list=PLRTyySjlYCKXbUF3ua1UN2vLdj8Zy5YP0",
+      linkLabel: "Открыть официальный плейлист «КЛИККЛАК»"
+    },
+    sources: [
+      { outlet: "Forbes", date: "01.12.2026", title: "Эльдар Джарахов не согласился с обвинениями в сексуализированном насилии", url: "https://www.forbes.ru/forbeslife/573600-el-dar-dzarahov-ne-soglasilsa-s-obvineniami-v-seksualizirovannom-nasilii" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" },
+      { outlet: "Афиша Daily", date: "Декабрь 2026", title: "Конец зашкварных историй: как старые шутки блогеров обернулись большой волной отмены", url: "https://daily.afisha.ru/relationship/39895-konec-zashkvarnyh-istoriy-kak-starye-shutki-blogerov-obernulis-bolshoy-volnoy-otmeny/" }
+    ]
+  },
+  {
+    id: "amiran-sardarov-2026",
+    name: "Амиран Сардаров",
+    initials: "АС",
+    field: "Видеоблогер, продюсер",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Повторное распространение фрагмента шоу «Пацаны»",
+    status: "discussion",
+    statusLabel: "В процессе обсуждения",
+    isForeignAgent: false,
+    summary: "Критика высказываний в архивном выпуске шоу «Пацаны» (2024), прекращение рекламного сотрудничества и обращение блогера в СК РФ.",
+    essence: [
+      "В декабре 2026 года резонанс вызвал фрагмент выпуска «Пацаны» от 6 ноября 2024 года с рассказом Сардарова о событиях прошлых лет. Пользователи ставили под сомнение этичность рассказанной истории и её обсуждения участниками студии.",
+      "РБК сообщил о решениях Revyline, ТНТ и Litres в отношении сотрудничества с блогером. Обращения общественников с просьбой проверить контент не означают возбуждения дела и не подтверждают наличие нарушений."
+    ],
+    timeline: [
+      { date: "6 ноября 2024", text: "На канале «КЛИККЛАК» вышел выпуск шоу «Пацаны» с участием Сардарова; в декабре 2026 года выпуск был удалён с площадок." },
+      { date: "Начало декабря 2026", text: "Архивный фрагмент вновь распространился в социальных сетях, после чего рекламодатели и организаторы начали комментировать сотрудничество." },
+      { date: "14 декабря 2026", text: "Сардаров опубликовал видеообращение, отказался извиняться и назвал происходящее организованной кампанией против него." },
+      { date: "17 декабря 2026", text: "По публикации Forbes в официальном сообществе издания, блогер и его подписчики направили коллективное заявление в Следственный комитет РФ." }
+    ],
+    position: [
+      "Сардаров отверг обвинения в насильственных действиях, отказался извиняться и охарактеризовал критику как спланированную кампанию. Он также представил собственную версию обстоятельств архивного рассказа.",
+      "Сообщение о коллективном обращении в СК фиксирует действие блогера, но не свидетельствует о возбуждении дела или признании его доводов обоснованными. Архив не воспроизводит персональные данные участников последующего конфликта."
+    ],
+    primarySource: {
+      description: "Выпуск шоу «Пацаны» на канале «КЛИККЛАК» от 6 ноября 2024 года. В декабре 2026 года оригинал был удалён с площадок. Доступна ссылка на официальный плейлист канала, но не на сам удалённый выпуск.",
+      url: "https://www.youtube.com/playlist?list=PLRTyySjlYCKXbUF3ua1UN2vLdj8Zy5YP0",
+      linkLabel: "Открыть официальный плейлист «КЛИККЛАК»"
+    },
+    sources: [
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" },
+      { outlet: "RTVI", date: "Декабрь 2026", title: "Сардаров отказался извиняться и опубликовал свою версию конфликта", url: "https://www.rtvi.com/news/amiran-sardarov-skandal-ugrozy-devushkam-otmena/" },
+      { outlet: "Фонтанка.ру", date: "16.12.2026", title: "Отмена наоборот. Как Амиран Сардаров перешел в контрнаступление", url: "https://www.fontanka.ru/2026/12/16/76837762/" },
+      { outlet: "Forbes · официальное сообщество", date: "17.12.2026", title: "Публикация о коллективном обращении Сардарова и подписчиков в СК РФ", url: "https://vk.ru/forbes" }
+    ]
+  },
+  {
+    id: "alexey-shcherbakov-2026",
+    name: "Алексей Щербаков",
+    initials: "АЩ",
+    field: "Стендап-комик",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Архивный фрагмент «Этовидеоблога» и отмена выступлений",
+    status: "resolved",
+    statusLabel: "Официальные извинения / Отмена концертов",
+    isForeignAgent: false,
+    summary: "Сообщения об отмене выступлений в Москве, Санкт-Петербурге и Екатеринбурге появились на фоне распространения архивного видео; причины отмены различались.",
+    essence: [
+      "В начале декабря 2026 года в социальных сетях распространился фрагмент архивного выпуска проекта «Этовидеоблог» с провокационной шуткой Щербакова. Публикация вызвала критику и обсуждение границ юмора.",
+      "СМИ сообщили об отмене выступлений в Москве и Екатеринбурге. Петербургская площадка при этом сообщила «Деловому Петербургу», что приняла решение ещё 2 декабря по причинам, не связанным со скандалом; поэтому все отмены нельзя однозначно считать реакцией на публикацию."
+    ],
+    timeline: [
+      { date: "Архивная запись", text: "Спорная реплика прозвучала в выпуске «Этовидеоблога»; это не было отдельным клубным стендап-выступлением, как утверждалось в части пересказов." },
+      { date: "2 декабря 2026", text: "По заявлению петербургской площадки, в этот день было принято решение об отмене двух выступлений по причинам, не связанным с последующим резонансом." },
+      { date: "7 декабря 2026", text: "«Деловой Петербург» сообщил об отмене петербургских концертов и привёл уточнение площадки о дате и причине решения." },
+      { date: "8 декабря 2026", text: "Щербаков опубликовал извинения. В тот же период СМИ сообщали об отмене выступлений в Москве и Екатеринбурге." }
+    ],
+    position: [
+      "Щербаков извинился за спорную реплику и пояснил, что она строилась на приёмах гротеска и не отражает его реальных взглядов.",
+      "Извинения относятся к содержанию архивного фрагмента. Решения концертных площадок приводятся отдельно и с учётом опубликованных ими объяснений."
+    ],
+    primarySource: {
+      description: "Архивный выпуск проекта «Этовидеоблог» с участием Алексея Щербакова. Подтверждённая прямая ссылка на официальный оригинал не установлена; новостные материалы цитировали распространившийся фрагмент.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "АиФ", date: "Декабрь 2026", title: "Щербаков извинился за скандальную шутку", url: "https://aif.ru/society/people/shcherbakov-izvinilsya-za-skandalnuyu-shutku-o-9-letney-devochke" },
+      { outlet: "Деловой Петербург", date: "07.12.2026", title: "В Петербурге отменили два выступления Щербакова: позиция площадки", url: "https://www.dp.ru/a/2026/12/07/v-peterburge-otmenili-dva" },
+      { outlet: "Афиша Daily", date: "Декабрь 2026", title: "Как старые шутки блогеров обернулись большой волной отмены", url: "https://daily.afisha.ru/relationship/39895-konec-zashkvarnyh-istoriy-kak-starye-shutki-blogerov-obernulis-bolshoy-volnoy-otmeny/" }
+    ]
+  },
+  {
+    id: "guram-amaryan-2026",
+    name: "Гурам Амарян",
+    initials: "ГА",
+    field: "Стендап-комик",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Повторное обсуждение фрагмента шоу «Что было дальше?»",
+    status: "resolved",
+    statusLabel: "Официальные извинения / Отмена концертов",
+    isForeignAgent: false,
+    summary: "Резонанс вокруг архивного монолога, новые извинения комика и отмена выступлений в нескольких городах России и Центральной Азии.",
+    essence: [
+      "В декабре 2026 года повторно распространился фрагмент выпуска «Что было дальше?» 2021 года с рассказом Амаряна, который аудитория восприняла как неуместную шутку о работе в детском лагере.",
+      "СМИ сообщили об отмене ряда концертов в России и Центральной Азии. Сведения об отменах не следует сводить к утверждению, что все выступления должны были пройти в шести российских городах: география сообщений шире."
+    ],
+    timeline: [
+      { date: "2021 год", text: "Вышел выпуск «Что было дальше?» с участием Амаряна. По словам комика, впоследствии он уже извинялся и просил удалить спорный фрагмент." },
+      { date: "Начало декабря 2026", text: "Архивный фрагмент снова получил распространение и вызвал критику в социальных сетях." },
+      { date: "Декабрь 2026", text: "Амарян повторно извинился и назвал рассказанное шуткой; организаторы сообщали об отмене отдельных концертов." },
+      { date: "14 декабря 2026", text: "РБК включил эпизод в обзор реакции рекламодателей, площадок и общественных организаций на архивные высказывания артистов." }
+    ],
+    position: [
+      "Амарян заявил, что спорный рассказ был шуткой, напомнил о прежних извинениях и просьбе удалить фрагмент, а также повторно принёс извинения аудитории.",
+      "Эта позиция приводится как объяснение артиста и не используется для оценки достоверности описанной в старом выпуске истории."
+    ],
+    primarySource: {
+      description: "Выпуск юмористического шоу «Что было дальше?» 2021 года с участием Гурама Амаряна. По словам артиста, он ранее просил удалить спорный фрагмент; точная официальная ссылка на текущую версию оригинала не подтверждена.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Афиша Daily", date: "Декабрь 2026", title: "Конец зашкварных историй: реакция на архивные высказывания блогеров и комиков", url: "https://daily.afisha.ru/relationship/39895-konec-zashkvarnyh-istoriy-kak-starye-shutki-blogerov-obernulis-bolshoy-volnoy-otmeny/" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" }
+    ]
+  },
+  {
+    id: "anton-shastun-2026",
+    name: "Антон Шастун",
+    initials: "АШ",
+    field: "Телеведущий, комик",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Обсуждение архивного выпуска шоу «Что ты несёшь?»",
+    status: "discussion",
+    statusLabel: "В процессе обсуждения",
+    isForeignAgent: false,
+    summary: "Критика архивного выпуска шоу «Что ты несёшь?» в социальных сетях после повторного распространения фрагмента.",
+    essence: [
+      "В начале декабря 2026 года пользователи вновь обратили внимание на выпуск «Что ты несёшь?» от декабря 2022 года. В фрагменте Шастун рассказывал о школьной игре с физическим контактом в отношении одноклассниц.",
+      "Критика касалась содержания рассказа и его подачи в развлекательном шоу. На момент редакционного среза не найдено подтверждённых сообщений о сопоставимых по масштабу последствиях для контрактов или концертов артиста."
+    ],
+    timeline: [
+      { date: "8 декабря 2022", text: "Вышел обсуждаемый выпуск шоу «Что ты несёшь?»; в части более поздних публикаций год ошибочно указывался как 2023-й." },
+      { date: "Начало декабря 2026", text: "Архивный фрагмент распространился в социальных сетях и стал частью общей дискуссии о старых высказываниях медийных персон." },
+      { date: "Декабрь 2026", text: "СМИ включили эпизод в обзоры общественной реакции; отдельного официального комментария Шастуна в проверенных публикациях не обнаружено." }
+    ],
+    position: [
+      "Официального комментария Антона Шастуна по этому эпизоду в проверенных СМИ на момент публикации справки не найдено.",
+      "Отсутствие комментария не трактуется архивом как признание или опровержение каких-либо утверждений. Раздел может быть дополнен после появления подтверждённого заявления."
+    ],
+    primarySource: {
+      description: "Архивный выпуск импровизационного шоу «Что ты несёшь?» от 8 декабря 2022 года. Прямая официальная ссылка на конкретный эпизод в ходе проверки не подтверждена.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "MAXIM", date: "Декабрь 2026", title: "Обзор эпизодов, обсуждавшихся на фоне критики Джарахова и Сардарова", url: "https://www.maximonline.ru/guide/za-chto-otmenyayut-eldara-dzharakhova-i-amirana-sardarova-i-kogo-eshe-zhdet-otmena-id76816111/" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" }
+    ]
+  },
+  {
+    id: "artemy-lebedev-2026",
+    name: "Артемий Лебедев",
+    initials: "АЛ",
+    field: "Дизайнер, блогер",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Исключение из программы Domclick Digital Day",
+    status: "professional",
+    statusLabel: "Исключение из мероприятий",
+    isForeignAgent: false,
+    summary: "Исключение из программы спикеров форума Domclick Digital Day после обращений пользователей и критики публикаций дизайнера.",
+    essence: [
+      "В декабре 2026 года организаторы форума Domclick Digital Day убрали Лебедева из программы спикеров и жюри после критики его высказываний и обращений пользователей.",
+      "Сам дизайнер связал отсутствие на мероприятии с внеплановой операцией на сетчатке глаза. В материале сохранены обе опубликованные версии: решение организаторов и объяснение Лебедева."
+    ],
+    timeline: [
+      { date: "Начало декабря 2026", text: "Высказывания Лебедева в социальных сетях стали предметом критики и обращений к организаторам мероприятий." },
+      { date: "Декабрь 2026", text: "СМИ сообщили об исключении дизайнера из программы спикеров и жюри Domclick Digital Day." },
+      { date: "Последующий комментарий", text: "Лебедев заявил, что его отсутствие связано с необходимостью внеплановой операции на сетчатке глаза." }
+    ],
+    position: [
+      "Лебедев объяснил своё отсутствие на форуме состоянием здоровья и необходимостью внеплановой операции на сетчатке глаза.",
+      "Архив не утверждает, что медицинское объяснение ложно. Сообщение организаторов и позиция дизайнера приведены как две версии, требующие раздельной проверки."
+    ],
+    primarySource: {
+      description: "Публикации и комментарии в личных социальных сетях и блоге дизайнера в декабре 2026 года, а также материалы форума Domclick Digital Day. Единый официальный первоисточник, объединяющий обе версии, отсутствует.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Радио 1", date: "Декабрь 2026", title: "Артемия Лебедева исключили из программы форума после критики высказываний", url: "https://radio1.ru/news/shou-biznes/artemiya-lebedeva-isklyuchili-iz-programmi-foruma-posle-skandala-s-viskazivaniyami-o-zhenschinah/" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" }
+    ]
+  },
+  {
+    id: "ruslan-usachev-2026",
+    name: "Руслан Усачев",
+    initials: "РУ",
+    field: "Видеоблогер",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Упоминание в дискуссии о «Зашкварных историях»",
+    status: "discussion",
+    statusLabel: "В процессе обсуждения",
+    isForeignAgent: false,
+    summary: "Упоминание в дискуссиях вокруг архивного выпуска шоу «Зашкварные истории» 2018 года.",
+    essence: [
+      "В декабре 2026 года Усачев оказался упомянут в дискуссии как один из участников новогоднего выпуска «КЛИККЛАК», в котором прозвучал резонансный рассказ Эльдара Джарахова.",
+      "Внимание пользователей к реакции гостей студии не означает, что присутствие в выпуске само по себе доказывает согласие с рассказом или участие в описанных событиях."
+    ],
+    timeline: [
+      { date: "30 декабря 2018", text: "Вышел новогодний выпуск второго сезона «Зашкварных историй» с участием нескольких блогеров и артистов." },
+      { date: "Начало декабря 2026", text: "После распространения фрагмента пользователи стали обсуждать не только рассказ, но и реакцию находившихся в студии участников." },
+      { date: "Декабрь 2026", text: "Имя Усачева появилось в обзорах эпизода; отдельное официальное заявление блогера в проверенных публикациях не зафиксировано." }
+    ],
+    position: [
+      "Отдельных официальных заявлений Руслана Усачева по данной ситуации в проверенных СМИ не обнаружено.",
+      "Материал ограничивается фактом участия в выпуске и описанием общественной дискуссии, не приписывая персоне чужие высказывания или мотивы."
+    ],
+    primarySource: {
+      description: "Новогодний выпуск второго сезона «Зашкварных историй» на канале «КЛИККЛАК» от 30 декабря 2018 года. Оригинал скрыт; ссылка ведёт только на официальный плейлист канала.",
+      url: "https://www.youtube.com/playlist?list=PLRTyySjlYCKXbUF3ua1UN2vLdj8Zy5YP0",
+      linkLabel: "Открыть официальный плейлист «КЛИККЛАК»"
+    },
+    sources: [
+      { outlet: "Афиша Daily", date: "Декабрь 2026", title: "Как старые шутки блогеров обернулись большой волной отмены", url: "https://daily.afisha.ru/relationship/39895-konec-zashkvarnyh-istoriy-kak-starye-shutki-blogerov-obernulis-bolshoy-volnoy-otmeny/" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" }
+    ]
+  },
+  {
+    id: "timur-batrutdinov-2026",
+    name: "Тимур Батрутдинов",
+    initials: "ТБ",
+    field: "Комик, телеведущий",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Обсуждение реакции гостей архивного выпуска",
+    status: "discussion",
+    statusLabel: "В процессе обсуждения",
+    isForeignAgent: false,
+    summary: "Критика в социальных сетях из-за участия в качестве гостя в архивном выпуске шоу «Зашкварные истории» 2018 года.",
+    essence: [
+      "В декабре 2026 года пользователи обратили внимание на реакцию гостей студии, включая Батрутдинова, во время рассказа Эльдара Джарахова в старом выпуске интернет-шоу.",
+      "Обсуждение монтажного фрагмента не позволяет надёжно установить отношение участника к описанным событиям. Присутствие в студии и реакция в кадре не приравниваются к подтверждению чужого рассказа."
+    ],
+    timeline: [
+      { date: "30 декабря 2018", text: "Состоялась публикация новогоднего выпуска «Зашкварных историй» с участием Батрутдинова и других гостей." },
+      { date: "Начало декабря 2026", text: "Архивный эпизод получил новый резонанс; предметом критики стала также реакция участников записи." },
+      { date: "Декабрь 2026", text: "Эпизод упоминался в обзорных публикациях, однако официальный комментарий артиста в проверенных материалах не обнаружен." }
+    ],
+    position: [
+      "Официальных комментариев Тимура Батрутдинова по этому эпизоду в проверенных СМИ на момент публикации справки не найдено.",
+      "Архив не делает выводов о личной позиции артиста на основании одного монтажного фрагмента и не воспроизводит оскорбительные комментарии пользователей."
+    ],
+    primarySource: {
+      description: "Новогодний выпуск второго сезона «Зашкварных историй» на канале «КЛИККЛАК» от 30 декабря 2018 года. Оригинал скрыт; доступна ссылка на официальный плейлист, а не на перезалив.",
+      url: "https://www.youtube.com/playlist?list=PLRTyySjlYCKXbUF3ua1UN2vLdj8Zy5YP0",
+      linkLabel: "Открыть официальный плейлист «КЛИККЛАК»"
+    },
+    sources: [
+      { outlet: "Афиша Daily", date: "Декабрь 2026", title: "Конец зашкварных историй: хроника общественной реакции", url: "https://daily.afisha.ru/relationship/39895-konec-zashkvarnyh-istoriy-kak-starye-shutki-blogerov-obernulis-bolshoy-volnoy-otmeny/" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" }
+    ]
+  },
+  {
+    id: "alexey-zhidkovsky-2026",
+    name: "Алексей Жидковский",
+    initials: "АЖ",
+    field: "Блогер, инфлюенсер",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Обращение с просьбой проверить выпуск «Пацаны»",
+    status: "review",
+    statusLabel: "Проверка надзорных органов",
+    isForeignAgent: false,
+    summary: "Обращение общественников с просьбой проверить выпуск шоу «Пацаны» 2024 года, где Жидковский выступал соведущим.",
+    essence: [
+      "В декабре 2026 года глава Лиги безопасного интернета попросила компетентные органы проверить контент выпуска «Пацаны» с участием Амирана Сардарова. Жидковский упоминался как соведущий выпуска.",
+      "Публичная просьба о проверке не является сообщением о возбуждённом деле, установленном нарушении или вине участников записи. Статус отражает только наличие такого обращения."
+    ],
+    timeline: [
+      { date: "6 ноября 2024", text: "Вышел выпуск «Пацаны» на канале «КЛИККЛАК»; Жидковский участвовал в записи как соведущий." },
+      { date: "Начало декабря 2026", text: "Фрагмент выпуска вызвал общественную критику после повторного распространения." },
+      { date: "Декабрь 2026", text: "Лига безопасного интернета сообщила о просьбе проверить высказывания ряда участников; решения компетентных органов по этому обращению в источниках не приводилось." }
+    ],
+    position: [
+      "Официальных заявлений Алексея Жидковского по декабрьскому обращению в проверенных СМИ не найдено.",
+      "Раздел будет дополнен при появлении подтверждённого комментария персоны или официального решения по обращению."
+    ],
+    primarySource: {
+      description: "Выпуск шоу «Пацаны» на канале «КЛИККЛАК» от 6 ноября 2024 года. Оригинал был удалён в декабре 2026 года; ссылка ведёт на официальный плейлист канала.",
+      url: "https://www.youtube.com/playlist?list=PLRTyySjlYCKXbUF3ua1UN2vLdj8Zy5YP0",
+      linkLabel: "Открыть официальный плейлист «КЛИККЛАК»"
+    },
+    sources: [
+      { outlet: "Spletnik", date: "Декабрь 2026", title: "Обзор обращений и обсуждения архивных историй с участием блогеров и комиков", url: "https://spletnik.ru/otmena-goda-kak-dzharakhovu-sardarovu-scherbakovu-i-drugim-zvyozdam-pripomnili-staryye-istorii-o-nasilii-346836" },
+      { outlet: "Сноб", date: "Декабрь 2026", title: "Мизулина попросила проверить Джарахова, Сардарова, Лебедева и других блогеров", url: "https://snob.ru/news/mizulina-poprosila-proverit-dzharakhova-sardarova-lebedeva-i-drugikh-blogerov/" }
+    ]
+  },
+  {
+    id: "maxim-obushenkov-2026",
+    name: "Максим Обушенков",
+    initials: "МО",
+    field: "Предприниматель, основатель Revyline",
+    eventDate: "Июль 2026",
+    eventTitle: "Резонанс вокруг архивного уличного интервью",
+    status: "resolved",
+    statusLabel: "Официальные извинения / Бойкот бренда",
+    isForeignAgent: false,
+    summary: "Общественная критика и призывы покупателей отказаться от продукции бренда после распространения фрагмента интервью.",
+    essence: [
+      "Летом 2026 года в социальных сетях распространился фрагмент уличного интервью, в котором Обушенков в резкой форме высказался о весе девушек. Публикация вызвала обвинения в фэтшейминге и призывы части аудитории отказаться от покупки продукции Revyline.",
+      "По данным проверенных публикаций, запись была архивной: один из источников датировал исходный материал летом 2025 года, а повторное распространение произошло в июне 2026-го. Поэтому июнь 2026 года не указывается как подтверждённая дата съёмки."
+    ],
+    timeline: [
+      { date: "Лето 2025", text: "По описанию источника, в этот период был записан исходный уличный опрос; точная официальная ссылка на первую публикацию не подтверждена." },
+      { date: "Июнь 2026", text: "Архивный фрагмент вновь распространился в социальных сетях и вызвал критику высказываний предпринимателя." },
+      { date: "29 июня 2026", text: "Обушенков опубликовал извинения за неудачные формулировки." },
+      { date: "1 июля 2026", text: "СМИ сообщили об извинениях и продолжающемся обсуждении отношения покупателей к бренду." }
+    ],
+    position: [
+      "Обушенков публично извинился перед аудиторией за неудачные формулировки в интервью.",
+      "Призывы пользователей к бойкоту описываются как общественная реакция. Архив не поддерживает такие призывы и не делает из них выводов о финансовых показателях компании."
+    ],
+    primarySource: {
+      description: "Архивное уличное видеоинтервью предпринимателя, которое повторно распространилось в июне 2026 года. Подтверждённая ссылка на первую официальную публикацию не найдена; интервью с обсуждением скандала не выдаётся за исходный ролик.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Комсомольская правда", date: "01.07.2026", title: "Основатель Revyline извинился за высказывания в распространившемся интервью", url: "https://www.kp.ru/daily/277794/5270834/" }
+    ]
+  },
+  {
+    id: "yan-zubkov-2026",
+    name: "Ян Зубков",
+    initials: "ЯЗ",
+    field: "Стендап-комик",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Включение в «коричневую зону» перечня АБА",
+    status: "review",
+    statusLabel: "Внесение в реестр АБА",
+    isForeignAgent: false,
+    summary: "Внесение в «коричневую зону» перечня АБА после публичной критики со стороны актрисы Надежды Сысоевой.",
+    essence: [
+      "В декабре 2026 года Ассоциация блогеров и агентств предупредила рекламодателей о репутационных рисках работы с Зубковым после конфликта вокруг его шуток в адрес Надежды Сысоевой.",
+      "«Коричневая зона» АБА является отраслевой рекомендацией для рекламодателей. Это не государственный реестр, не запрет на деятельность и не юридическое установление нарушения."
+    ],
+    timeline: [
+      { date: "2024 год", text: "Вышло шоу «Токсики», фрагменты которого позднее стали частью публичного спора о высказываниях комика." },
+      { date: "Начало декабря 2026", text: "Надежда Сысоева публично раскритиковала шутки Зубкова; конфликт получил освещение в СМИ." },
+      { date: "11–14 декабря 2026", text: "«Газета.Ru» и РБК сообщили о включении комика в «коричневую зону» перечня АБА." }
+    ],
+    position: [
+      "Комментария Яна Зубкова в проверенных крупных деловых СМИ на момент редакционного среза не найдено.",
+      "Отсутствие комментария не означает согласия с критикой. Решение АБА приводится только как позиция отраслевой ассоциации."
+    ],
+    primarySource: {
+      description: "Фрагменты шоу «Токсики» 2024 года и последующие публичные материалы Надежды Сысоевой в социальных сетях. Единый официальный первоисточник декабрьского спора не подтверждён.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Газета.Ru", date: "11.12.2026", title: "Материал о критике высказываний комиков и реакции отраслевой ассоциации", url: "https://www.gazeta.ru/social/2026/12/11/long-23999755.shtml" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" }
+    ]
+  },
+  {
+    id: "ivan-okhlobystin-2026",
+    name: "Иван Охлобыстин",
+    initials: "ИО",
+    field: "Актёр, сценарист",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Реплика на премьере «Зимы в Простоквашино» и извинения",
+    status: "resolved",
+    statusLabel: "Официальные извинения",
+    isForeignAgent: false,
+    summary: "Общественный резонанс после некорректной реплики на премьере мультфильма «Зима в Простоквашино».",
+    essence: [
+      "6 декабря 2026 года на премьере мультфильма «Зима в Простоквашино» Охлобыстин допустил грубое сравнение в ответе на вопрос юной зрительницы. Запись эпизода вызвала критику в социальных сетях и СМИ.",
+      "9 декабря актёр публично признал высказывание некорректным, извинился в видеообращении и, по сообщениям СМИ, также принёс личные извинения девочке и её родителям."
+    ],
+    timeline: [
+      { date: "6 декабря 2026", text: "На премьере «Зимы в Простоквашино» прозвучала реплика, ставшая предметом последующей критики." },
+      { date: "9 декабря 2026", text: "Охлобыстин опубликовал видеообращение с извинениями перед девочкой, её семьёй и зрителями." },
+      { date: "9–11 декабря 2026", text: "«Фонтанка.ру», РИА Новости и «Газета.Ru» сообщили о публичных и личных извинениях актёра." }
+    ],
+    position: [
+      "Охлобыстин признал реплику некорректной и публично извинился перед девочкой, её родителями и всеми, кого задело высказывание.",
+      "По сообщениям СМИ, он также связался с семьёй и принёс извинения лично. Архив не воспроизводит саму грубую формулировку."
+    ],
+    primarySource: {
+      description: "Видеоинтервью с премьеры мультфильма «Зима в Простоквашино» 6 декабря 2026 года и последующее видеообращение актёра. Подтверждённые прямые ссылки на официальные оригиналы обеих записей не установлены.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Фонтанка.ру", date: "09.12.2026", title: "Иван Охлобыстин извинился за реплику на премьере мультфильма", url: "https://www.fontanka.ru/2026/12/09/76822370/" },
+      { outlet: "РИА Новости", date: "09.12.2026", title: "Охлобыстин извинился перед девочкой и её родителями", url: "https://ria.ru/20261209/ohlobystin-2137139251.html" },
+      { outlet: "Газета.Ru", date: "11.12.2026", title: "Материал об обстоятельствах эпизода и последующих извинениях", url: "https://www.gazeta.ru/social/2026/12/11/long-24000967.shtml" }
+    ]
+  },
+  {
+    id: "ptakha-2026",
+    name: "Птаха (Давид Нуриев)",
+    initials: "ПН",
+    field: "Рэп-исполнитель",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Критика высказываний в шоу «Прудько среди своих»",
+    status: "discussion",
+    statusLabel: "В процессе обсуждения",
+    isForeignAgent: false,
+    summary: "Критика высказываний о допустимости применения силы в конфликтах в шоу «Прудько среди своих».",
+    essence: [
+      "В декабре 2026 года резонанс вызвало интервью артиста в шоу «Прудько среди своих», где он рассуждал о допустимости физического ответа женщине в конфликтной ситуации.",
+      "Высказывания были раскритикованы пользователями и стали поводом для призывов к бойкоту. Архив передаёт только тему спора, не воспроизводит оправдания насилия и не представляет их как рекомендацию."
+    ],
+    timeline: [
+      { date: "Декабрь 2026", text: "Вышел выпуск шоу «Прудько среди своих» с участием Птахи." },
+      { date: "14 декабря 2026", text: "«Известия» и Lenta.ru сообщили о высказываниях артиста и общественной реакции." },
+      { date: "Последующее обсуждение", text: "В социальных сетях продолжилась дискуссия о допустимости оправдания насилия в публичных интервью." }
+    ],
+    position: [
+      "В рамках интервью артист настаивал на высказанной позиции. Её содержание приведено в нейтральном пересказе без цитирования оправданий насилия.",
+      "Отдельного последующего опровержения или извинения в проверенных источниках на момент редакционного среза не найдено."
+    ],
+    primarySource: {
+      description: "Выпуск YouTube-шоу «Прудько среди своих» с участием Птахи, опубликованный в декабре 2026 года. Точная официальная ссылка на выпуск в проверенных публикациях не указана.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Известия", date: "14.12.2026", title: "Рэпер Птаха о применении силы в ответ на оскорбления", url: "https://iz.ru/2218999/2026-12-14/reper-ptakha-schel-dopustimym-udarit-zhenshchinu-v-otvet-na-oskorbleniia" },
+      { outlet: "Lenta.ru", date: "14.12.2026", title: "Материал о высказываниях Птахи в интервью и реакции аудитории", url: "https://lenta.ru/news/2026/12/14/reper-ptaha-razreshil-bit-zhenschin/" }
+    ]
+  },
+  {
+    id: "nurlan-saburov-2026",
+    name: "Нурлан Сабуров",
+    initials: "НС",
+    field: "Стендап-комик",
+    eventDate: "Февраль — декабрь 2026",
+    eventTitle: "Запрет на въезд, отмена концерта и административное дело",
+    status: "legal",
+    statusLabel: "Юридические последствия / Отмена концертов",
+    isForeignAgent: false,
+    summary: "Сообщения о запрете на въезд в РФ, отмена концерта и передача в суд материалов административного дела в Казахстане.",
+    essence: [
+      "В феврале 2026 года СМИ сообщили о 50-летнем запрете на въезд комика в Россию. В декабре на фоне критики старых шуток был отменён его концерт в Белграде, перенесённый ранее на февраль 2027 года.",
+      "После выступления в Астане было составлено административное дело из-за нецензурной брани, а материалы направили в суд. На дату публикации источника судебное решение не сообщалось, поэтому передача материалов не описывается как установленная виновность."
+    ],
+    timeline: [
+      { date: "Февраль 2026", text: "Деловые СМИ сообщили о запрете на въезд Сабурова в Россию сроком на 50 лет." },
+      { date: "Декабрь 2026", text: "BES.media сообщило об административном деле после концерта в Астане и направлении материалов в суд." },
+      { date: "Декабрь 2026", text: "Был отменён белградский концерт, который планировался на февраль 2027 года после переноса." }
+    ],
+    position: [
+      "Официальных заявлений Нурлана Сабурова по декабрьским событиям в проверенных СМИ не найдено.",
+      "Сообщения о запрете на въезд, отмене концерта и административном производстве относятся к разным юрисдикциям и процедурам и не должны объединяться в вывод о судебной виновности."
+    ],
+    primarySource: {
+      description: "Архивные видеозаписи концертных выступлений комика 2022–2026 годов и записи декабрьского выступления в Астане. Единый официальный ролик, на котором основаны все эпизоды, отсутствует; прямая первичная ссылка не подтверждена.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "BES.media", date: "Декабрь 2026", title: "На Нурлана Сабурова составили административное дело после выступления в Астане", url: "https://bes.media/news/na-komika-nurlana-saburova-zaveli-administrativnoe-delo-posle-vystupleniya-v-astane/" },
+      { outlet: "БИЗНЕС Online", date: "Декабрь 2026", title: "Обзор отмен концертов, обращений и реакции на архивные высказывания артистов", url: "https://www.business-gazeta.ru/article/718039" }
+    ]
+  },
+  {
+    id: "akmal-mirzo-2026",
+    name: "Акмаль Мирзо",
+    initials: "АМ",
+    field: "Телеведущий, блогер",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Заявление о потере рекламных контрактов",
+    status: "professional",
+    statusLabel: "Потеря рекламных контрактов",
+    isForeignAgent: false,
+    summary: "Мирзо сообщил о разрыве четырёх рекламных контрактов на фоне волны критики в социальных сетях Центральной Азии.",
+    essence: [
+      "В декабре 2026 года БИЗНЕС Online описал дискуссию вокруг высказываний узбекского телеведущего о бытовом насилии и его спора с певицей Севарой Усмоновой.",
+      "По словам самого Мирзо, он потерял четыре рекламных контракта. В публикации не названы бренды и не приведены документы, позволяющие независимо подтвердить количество расторгнутых договоров; поэтому сведение подаётся исключительно как заявление ведущего."
+    ],
+    timeline: [
+      { date: "Декабрь 2026", text: "В социальных сетях Центральной Азии распространились архивные фрагменты с участием Мирзо и критика его высказываний." },
+      { date: "Декабрь 2026", text: "Публичный спор с Севарой Усмоновой привлёк дополнительное внимание к содержанию старых выпусков." },
+      { date: "Декабрь 2026", text: "В комментарии для БИЗНЕС Online Мирзо заявил о потере четырёх рекламных контрактов." }
+    ],
+    position: [
+      "Мирзо сам сообщил изданию о потере четырёх рекламных контрактов. Это его заявление, а не независимо подтверждённый редакцией факт.",
+      "Иных развёрнутых официальных комментариев в проверенных российских СМИ на момент публикации справки не найдено."
+    ],
+    primarySource: {
+      description: "Архивный выпуск подкаста или интервью с участием ведущего, фрагменты которого обсуждались в социальных сетях в декабре 2026 года. Конкретный выпуск и его официальная ссылка в публикации СМИ не идентифицированы.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "БИЗНЕС Online", date: "Декабрь 2026", title: "Материал о споре вокруг Акмаля Мирзо и его заявлении о рекламных контрактах", url: "https://www.business-gazeta.ru/article/718039" }
+    ]
+  },
+  {
+    id: "danila-poperechny-2026",
+    name: "Данила Поперечный",
+    foreignAgentName: "Поперечный Данила Алексеевич",
+    initials: "ДП",
+    field: "Стендап-комик, блогер",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Обращение с просьбой проверить архивные материалы",
+    status: "review",
+    statusLabel: "Проверка надзорных органов",
+    isForeignAgent: true,
+    summary: "Упоминание в обращении общественников с просьбой проверить контент и обсуждение архивных выступлений комика.",
+    essence: [
+      "В декабре 2026 года контент Поперечного вошёл в перечень материалов, которые Лига безопасного интернета попросила проверить на соответствие законодательству РФ. Обращение не означает, что дело возбуждено или нарушение установлено.",
+      "Текущая критика касается в том числе архивного стендап-фрагмента 2014 года. Участие в новогоднем выпуске «Зашкварных историй» 2018 года упоминается как дополнительный контекст, но не должно подменять собой первоисточник всех претензий.",
+      "Поперечный Данила Алексеевич внесён Минюстом РФ в реестр иностранных агентов 14 июня 2024 года. Автоматическая маркировка выводится на карточке и в полной статье."
+    ],
+    timeline: [
+      { date: "2014 год", text: "Записан архивный стендап-фрагмент, который впоследствии стал одним из предметов критики." },
+      { date: "30 декабря 2018", text: "Вышел новогодний выпуск «Зашкварных историй», также упоминавшийся в обзорах архивных материалов." },
+      { date: "14 июня 2024", text: "Минюст РФ внёс Поперечного Данилу Алексеевича в реестр иностранных агентов." },
+      { date: "Декабрь 2026", text: "Лига безопасного интернета сообщила о просьбе проверить материалы ряда блогеров и артистов, включая Поперечного." }
+    ],
+    position: [
+      "Отдельного заявления Поперечного по декабрьским публикациям в проверенных СМИ на момент редакционного среза не найдено.",
+      "Маркировка иностранного агента относится к официальному статусу персоны и не является доказательством утверждений, содержащихся в публичных обращениях."
+    ],
+    primarySource: {
+      description: "Архивный стендап-фрагмент 2014 года, ставший одним из предметов декабрьской критики. Подтверждённая официальная ссылка на оригинал не найдена. Выпуск «Зашкварных историй» 2018 года рассматривается только как дополнительный контекст.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Сноб", date: "Декабрь 2026", title: "Мизулина попросила проверить Джарахова, Сардарова, Лебедева и других блогеров", url: "https://snob.ru/news/mizulina-poprosila-proverit-dzharakhova-sardarova-lebedeva-i-drugikh-blogerov/" },
+      { outlet: "РБК", date: "14.12.2026", title: "«Попытка установить границы этики». Почему отмены приобрели новый масштаб", url: "https://www.rbc.ru/society/14/12/2026/6b1a8bfa1ee289d3f0d8b4e5" },
+      { outlet: "StarHit", date: "14.06.2024", title: "Комик Данила Поперечный стал иноагентом", url: "https://www.starhit.ru/novosti/komik-danila-poperechnyi-stal-inoagentom-5713219/" }
+    ]
+  },
+  {
+    id: "ruslan-tushentsov-2026",
+    name: "Руслан Тушенцов (CMH)",
+    initials: "РТ",
+    field: "Видеоблогер, рэп-исполнитель",
+    eventDate: "Декабрь 2026",
+    eventTitle: "Публикация и удаление серии постов о волне «отмен»",
+    status: "discussion",
+    statusLabel: "В процессе обсуждения (посты удалены)",
+    isForeignAgent: false,
+    summary: "Критика в TikTok и Telegram после публикации и последующего удаления серии резких постов о волне «отмен».",
+    essence: [
+      "9 декабря 2026 года в Telegram-канале артиста появилась серия постов с резкой критикой блогеров, приносящих извинения, и участников общественных кампаний. По сообщениям источников, публикации были удалены примерно через час, а их скриншоты продолжили распространяться.",
+      "Отдельно в ноябре СМИ сообщали о задержании Тушенцова на Бали. Это другой эпизод, не связанный с декабрьскими постами; он включён только для разграничения новостного контекста. Оскорбительные формулировки из удалённых публикаций не воспроизводятся."
+    ],
+    timeline: [
+      { date: "17 ноября 2026", text: "«Росбалт» сообщил о задержании блогера на Бали; это отдельное событие, не служащее источником сведений о декабрьских постах." },
+      { date: "9 декабря 2026", text: "В официальном канале CMH появились три резких поста о публичных извинениях и волне «отмен»." },
+      { date: "Примерно через час", text: "Публикации были удалены, однако их скриншоты и пересказы продолжили распространяться в Telegram и других социальных сетях." }
+    ],
+    position: [
+      "Посты были удалены автором канала вскоре после размещения. Само удаление не является официальным опровержением или извинением.",
+      "Отдельного развёрнутого объяснения удаления в проверенных источниках не найдено."
+    ],
+    primarySource: {
+      description: "Три поста от 9 декабря 2026 года в официальном Telegram-канале CMH. По сообщениям источников, они были удалены примерно через час. Прямая ссылка на удалённые оригиналы недоступна; скриншоты и пересказы не выдаются за первоисточник.",
+      url: null,
+      linkLabel: ""
+    },
+    sources: [
+      { outlet: "Осторожно, новости", date: "09.12.2026", title: "Публикация со скриншотами и описанием удалённых постов CMH", url: "https://t.me/s/ostorozhno_novosti/58171" },
+      { outlet: "Repost.news", date: "Декабрь 2026", title: "Руслан Тушенцов высказался об извинениях блогеров; последующее удаление постов", url: "https://repost.news/news/150501-ruslan_tushentsov_vysmejal_blogerov_izvinivshihsja_za_vyskazyvanija_o_seksualizirovannom_nasilii" },
+      { outlet: "Росбалт", date: "17.11.2026", title: "Петербургский видеоблогер оказался за решеткой на Бали — отдельный ноябрьский эпизод", url: "https://www.rosbalt.ru/news/2026-11-17/peterburgskiy-videobloger-okazalsya-za-reshetkoy-na-bali-5734788" }
+    ]
+  }
+];
+const recordsElement = document.getElementById("records");
+const searchInput = document.getElementById("search");
+const clearSearchButton = document.getElementById("clear-search");
+const resultCount = document.getElementById("result-count");
+const toolbarReset = document.getElementById("toolbar-reset");
+const modal = document.getElementById("modal");
+const modalBody = document.getElementById("modal-body");
+const modalLabel = document.getElementById("modal-label");
+const cookieBanner = document.getElementById("cookie-banner");
+const toast = document.getElementById("toast");
+let activeFilter = "all";
+let currentRecordId = null;
+let toastTimer;
+let returnArticleId = null;
+let returnArticleScroll = 0;
+let lastTrigger = null;
+
+const escapeHTML = value => String(value ?? "").replace(/[&<>'"]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[char]));
+const normalize = value => String(value).toLocaleLowerCase("ru-RU").replaceAll("ё", "е").trim();
+const arrowIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const externalIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sourceIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 11.5h5M9.5 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const shareIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.3-2.3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.3 2.3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const editIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5.5 4 4M4 20l3.5-.7L19 7.8a1.8 1.8 0 0 0 0-2.6l-.2-.2a1.8 1.8 0 0 0-2.6 0L4.7 16.5 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const calendarIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const fieldIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const quoteIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 7H6.2A2.2 2.2 0 0 0 4 9.2v3.3a2.2 2.2 0 0 0 2.2 2.2H9v2.8c0 1.4-1.1 2.5-2.5 2.5M20 7h-3.3a2.2 2.2 0 0 0-2.2 2.2v3.3a2.2 2.2 0 0 0 2.2 2.2h2.8v2.8c0 1.4-1.1 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 -2)"/></svg>';
+const infoIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5M12 7.8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const videoIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3.5" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>';
+const postIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4.2A2.5 2.5 0 0 1 4 14.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+function pluralizeRu(count, forms) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return forms[0];
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return forms[1];
+  return forms[2];
+}
+
+function pluralizeMaterials(count) {
+  return pluralizeRu(count, ["материал", "материала", "материалов"]);
+}
+
+function statusView(person, compact = true) {
+  const full = person.statusLabel || STATUS[person.status] || "";
+  const toneByStatus = { resolved: "green", discussion: "orange", legal: "red", review: "gray", professional: "red" };
+  const tone = toneByStatus[person.status] || "gray";
+  if (!compact) return { tone, label: full, detail: "" };
+  if (person.status === "resolved") {
+    const parts = full.split(" / ");
+    return { tone: "green", label: parts[0] || "Официальные извинения", detail: parts.slice(1).join(" / ") };
+  }
+  if (person.status === "discussion") {
+    const label = full.replace(/\s*\([^)]*\)\s*$/, "").trim() || "В процессе обсуждения";
+    const match = full.match(/\(([^)]+)\)/);
+    const extra = match ? match[1] : "";
+    return { tone: "orange", label, detail: extra ? extra.charAt(0).toUpperCase() + extra.slice(1) : "" };
+  }
+  if (person.status === "legal") {
+    const parts = full.split(" / ");
+    return { tone: "red", label: parts[0] || "Юридические последствия", detail: parts.slice(1).join(" / ") };
+  }
+  if (person.status === "review" && /реестр/i.test(full)) {
+    return { tone: "gray", label: "Внесение в реестр", detail: "" };
+  }
+  return { tone, label: full, detail: "" };
+}
+
+function avatar(person, index) {
+  const palettes = {
+    green: { bg: "#eaf3ec", accent: "#2b9a52", ink: "#1e3d29" },
+    orange: { bg: "#f8efe1", accent: "#d98924", ink: "#4b3214" },
+    red: { bg: "#f7e9e6", accent: "#c4402d", ink: "#4b221c" },
+    gray: { bg: "#ecebe7", accent: "#6d6a63", ink: "#262521" }
+  };
+  const tone = palettes[statusView(person, false).tone] || palettes.gray;
+  const offset = 10 + (index % 5) * 3;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <rect width="64" height="64" fill="${tone.bg}"/>
+    <circle cx="52" cy="12" r="24" fill="none" stroke="${tone.accent}" stroke-width="1" opacity=".3"/>
+    <circle cx="52" cy="12" r="17" fill="none" stroke="${tone.accent}" stroke-width="1" opacity=".2"/>
+    <path d="M6 ${52 - offset / 4} 58 ${44 + offset / 3}" stroke="${tone.ink}" stroke-width=".8" opacity=".12"/>
+    <rect x="47" y="46" width="6" height="6" rx="1.8" fill="${tone.accent}"/>
+    <text x="30" y="40" text-anchor="middle" fill="${tone.ink}" font-family="Playfair Display, Georgia, serif" font-size="23" font-weight="600">${escapeHTML(person.initials)}</text>
+  </svg>`;
+}
+
+function foreignAgentNotice(person) {
+  if (!person.isForeignAgent) return "";
+  return `<aside class="foreign-agent" role="note"><strong>Маркировка иностранного агента</strong>
+    Настоящий материал (информация) произведён, распространён и (или) направлен иностранным агентом ${escapeHTML(person.foreignAgentName || person.name)} либо касается деятельности иностранного агента ${escapeHTML(person.foreignAgentName || person.name)}.
+    <small>Перед публикацией редакции необходимо сверить статус, полное наименование и реквизиты решения с официальным реестром Минюста РФ.</small></aside>`;
+}
+
+function recordCard(person) {
+  const index = people.indexOf(person);
+  const id = escapeHTML(person.id);
+  const badge = statusView(person, true);
+  const count = person.sources.length;
+  const sourcesText = `${count} ${pluralizeRu(count, ["источник", "источника", "источников"])} СМИ`;
+  const primaryText = person.primarySource.url ? "Есть первоисточник" : "Нет прямой ссылки";
+  return `<article class="record-card" data-record="${id}" aria-labelledby="title-${id}">
+    <div class="card-body">
+      <div class="card-meta"><span class="card-index">Запись № ${String(index + 1).padStart(2, "0")}</span><time class="card-date">${escapeHTML(person.eventDate)}</time></div>
+      <div class="card-person">
+        <div class="avatar">${avatar(person, index)}</div>
+        <div class="card-person-text">
+          <h3 class="card-title" id="title-${id}">${escapeHTML(person.name)}</h3>
+          <p class="card-field">${escapeHTML(person.field)}</p>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="status status-${badge.tone}" title="${escapeHTML(person.statusLabel || STATUS[person.status])}">${escapeHTML(badge.label)}</span>
+        ${badge.detail ? `<span class="detail-chip">${escapeHTML(badge.detail)}</span>` : ""}
+      </div>
+      <p class="card-event">${escapeHTML(person.eventTitle)}</p>
+      <p class="card-summary">${escapeHTML(person.summary)}</p>
+      ${foreignAgentNotice(person)}
+    </div>
+    <div class="card-footer">
+      <span class="card-sources">${sourceIcon}<span>${escapeHTML(sourcesText)} <span class="sources-sep" aria-hidden="true">·</span> ${escapeHTML(primaryText)}</span></span>
+      <button class="card-open" type="button" data-read="${id}" aria-label="Читать материал: ${escapeHTML(person.name)}">${arrowIcon}</button>
+    </div>
+  </article>`;
+}
+
+function getSearchIndex(person) {
+  return normalize([
+    person.name, person.field, person.eventTitle, person.summary, person.eventDate,
+    STATUS[person.status], person.statusLabel, statusView(person, true).label, ...person.essence, ...person.position,
+    person.primarySource.description, person.primarySource.linkLabel,
+    ...person.timeline.flatMap(item => [item.date, item.text]),
+    ...person.sources.flatMap(source => [source.outlet, source.title])
+  ].join(" "));
+}
+
+people.forEach(person => { person.searchIndex = getSearchIndex(person); });
+
+function syncFilterButtons() {
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === activeFilter));
+  });
+}
+
+function renderRecords() {
+  const query = normalize(searchInput.value);
+  const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+  const filtered = people.filter(person => {
+    const matchesFilter = activeFilter === "all" || person.status === activeFilter;
+    const matchesSearch = !tokens.length || tokens.every(token => person.searchIndex.includes(token));
+    return matchesFilter && matchesSearch;
+  });
+  clearSearchButton.hidden = !searchInput.value;
+  searchInput.closest(".search-control").classList.toggle("has-value", Boolean(searchInput.value));
+  document.querySelectorAll("[data-quick-tag]").forEach(button => {
+    button.setAttribute("aria-pressed", String(normalize(button.dataset.quickTag) === query));
+  });
+  toolbarReset.hidden = !query && activeFilter === "all";
+  resultCount.textContent = `${query || activeFilter !== "all" ? "Найдено" : "Показано"} ${filtered.length} ${pluralizeMaterials(filtered.length)}`;
+  if (!filtered.length) {
+    recordsElement.innerHTML = `<div class="empty-state"><h3>Совпадений не найдено</h3><p>Измените запрос или сбросьте фильтр. Поиск учитывает имена, темы, хронологию и названия источников.</p><button class="button button-primary" type="button" id="reset-filters">Сбросить поиск и фильтры</button></div>`;
+    return;
+  }
+  recordsElement.innerHTML = filtered.map(recordCard).join("");
+}
+
+function sourceDomain(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+}
+
+function primarySourceIcon(person) {
+  const text = `${person.primarySource.url || ""} ${person.primarySource.description}`;
+  return /youtube|rutube|youtu\.be|video|выпуск|ролик|видео/i.test(text) ? videoIcon : postIcon;
+}
+
+function articleContent(person) {
+  const index = people.indexOf(person);
+  const id = escapeHTML(person.id);
+  const badge = statusView(person, false);
+  const sourcesCount = person.sources.length;
+  return `<article class="article-full">
+    <p class="article-eyebrow">Запись № ${String(index + 1).padStart(2, "0")} · Справочное досье</p>
+    <h2 class="article-title" id="modal-title">${escapeHTML(person.name)}</h2>
+    <p class="article-deck">${escapeHTML(person.eventTitle)}</p>
+    <div class="article-meta">
+      <span class="meta-chip">${calendarIcon}<span>${escapeHTML(person.eventDate)}</span></span>
+      <span class="meta-chip">${fieldIcon}<span>${escapeHTML(person.field)}</span></span>
+      <span class="status status-${badge.tone}">${escapeHTML(badge.label)}</span>
+    </div>
+    ${foreignAgentNotice(person)}
+    <div class="article-rule" aria-hidden="true"></div>
+    <section class="article-section">
+      <h3>Суть события</h3>
+      <div class="essence-list">${person.essence.map((text, i) => `<p${i === 0 ? ' class="dropcap"' : ""}>${escapeHTML(text)}</p>`).join("")}</div>
+    </section>
+    <section class="article-section">
+      <h3>Хронология</h3>
+      <ol class="timeline">${person.timeline.map(item => `<li><time>${escapeHTML(item.date)}</time><p>${escapeHTML(item.text)}</p></li>`).join("")}</ol>
+    </section>
+    <section class="article-section">
+      <div class="position-box">
+        <div class="position-head">${quoteIcon}<h3>Официальная позиция персоны</h3></div>
+        <blockquote>${person.position.map(text => `<p>${escapeHTML(text)}</p>`).join("")}</blockquote>
+      </div>
+    </section>
+    <section class="article-section">
+      <aside class="primary-source" aria-label="Медиа-первоисточник">
+        <div class="primary-source-icon" aria-hidden="true">${primarySourceIcon(person)}</div>
+        <div class="primary-source-content">
+          <h3 class="primary-source-title">Медиа-первоисточник</h3>
+          <p>${escapeHTML(person.primarySource.description)}</p>
+          ${person.primarySource.url ? `<a class="primary-source-link" href="${escapeHTML(person.primarySource.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHTML(person.primarySource.linkLabel)}</span>${externalIcon}</a>` : `<span class="primary-source-unavailable">Прямая официальная ссылка не добавлена: оригинал удалён, скрыт или не подтверждён. Встроенного плеера и перезалива нет.</span>`}
+        </div>
+      </aside>
+    </section>
+    <section class="article-section">
+      <div class="sources-head"><h3>Проверенные источники СМИ</h3><span class="sources-count">${sourcesCount} ${pluralizeRu(sourcesCount, ["источник", "источника", "источников"])}</span></div>
+      <ul class="source-list">${person.sources.map(source => `<li><a class="source-card" href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer"><div class="source-card-top"><span class="source-outlet"><span class="outlet-mark" aria-hidden="true">${escapeHTML(source.outlet.trim().charAt(0))}</span><span>${escapeHTML(source.outlet)}</span></span><svg class="source-ext" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="source-title-text">${escapeHTML(source.title)}</div><div class="source-card-meta"><span>${escapeHTML(source.date)}</span><span>${escapeHTML(sourceDomain(source.url))}</span></div></a></li>`).join("")}</ul>
+    </section>
+    <div class="article-note">${infoIcon}<p>Материал является нейтральным пересказом открытых публикаций. Упоминание общественной реакции, обращения о проверке или судебного спора не заменяет решения компетентных органов. Для дополнения позиции стороны предусмотрена редакционная связь.</p></div>
+    <div class="article-actions">
+      <button class="button button-primary" type="button" data-share="${id}">${shareIcon}<span>Поделиться ссылкой на запись</span></button>
+      <button class="button button-outline" type="button" data-correction-for="${id}">${editIcon}<span>Предложить правку</span></button>
+    </div>
+    <div class="article-end-back"><button class="text-button" type="button" data-close>← Вернуться в архив</button></div>
+  </article>`;
+}
+
+function editorialContent() {
+  return `<section>
+    <p class="kicker">Правовая и редакционная информация</p>
+    <h2 id="modal-title">Дисклеймер и редакционная политика</h2>
+    <p class="legal-version">Редакция от 18 декабря 2026 года · шаблон для автономной версии архива</p>
+    <h3>Характер проекта</h3>
+    <p>«МедиаАрхив» — справочный архив открытых данных о публичных дискуссиях. Проект не является средством массовой информации, не выполняет функции суда или следственного органа, не выносит обвинений и не утверждает виновность какого-либо лица.</p>
+    <p>Формулировки «по сообщениям СМИ», «согласно официальному заявлению» и «вызвало общественный резонанс» обозначают источник и характер сведений. Позиции участников отделяются от подтверждённых судебных актов и редакционного описания.</p>
+    <h3>Противодействие травле</h3>
+    <p>Проект категорически против травли, буллинга, угроз, разглашения персональных данных, дискриминации и призывов к преследованию или бойкоту. Архив не публикует инструкции для массовых жалоб, контакты частных лиц или материалы, направленные на унижение человека.</p>
+    <h3>Принципы подготовки материалов</h3>
+    <ul><li>использовать проверяемые открытые источники с датой и прямой ссылкой;</li><li>не выдавать обвинения, общественные петиции или запросы о проверке за доказанные факты;</li><li>предоставлять персоне отдельный раздел для позиции, опровержения и уточнения;</li><li>не воспроизводить оскорбления и детали, не необходимые для понимания события;</li><li>при ошибке исправлять текст и актуализировать статус материала.</li></ul>
+    <h3>Маркировка иностранных агентов</h3>
+    <p>Для каждой персоны в данных предусмотрено поле <code>isForeignAgent: true/false</code>. При значении <code>true</code> карточка и статья автоматически получают отдельную маркировку. Перед реальной публикацией редакция обязана проверить статус и точное наименование по актуальному реестру Минюста РФ; отсутствие плашки в демонстрационном наборе не является самостоятельным юридическим заключением.</p>
+    <h3>Право на ответ</h3>
+    <p>Персона или её уполномоченный представитель может предоставить официальный комментарий, ссылку на первоисточник и предложение о корректировке. Для подготовки такого обращения используйте форму «Предложить правку».</p>
+    <div class="callout"><p>Этот текст — стартовый редакционный шаблон, а не юридическая консультация. Перед публичным запуском владельцу проекта следует адаптировать его к фактической модели работы и получить профессиональную правовую проверку.</p></div>
+  </section>`;
+}
+
+function privacyContent() {
+  return `<section>
+    <p class="kicker">Обработка данных · 152-ФЗ РФ</p>
+    <h2 id="modal-title">Политика конфиденциальности и обработка данных</h2>
+    <p class="legal-version">Демонстрационный шаблон · редакция от 18 декабря 2026 года</p>
+    <div class="callout"><p>Перед публичным запуском необходимо указать фактического оператора персональных данных, его адрес и канал связи. В автономной версии данные формы никуда не отправляются.</p></div>
+    <h3>1. Оператор и область действия</h3>
+    <p>Оператор: владелец проекта «МедиаАрхив»; наименование, адрес и контактные реквизиты подлежат обязательному указанию перед публичным размещением. Политика описывает обработку технических данных при использовании этого одностраничного сайта и подготовлена с учётом общих требований Федерального закона РФ от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+    <h3>2. Технические cookies и локальное хранилище</h3>
+    <p>После нажатия «Принять» сайт сохраняет технический cookie <code>mediaArchiveConsent</code> и зеркальную запись в localStorage. Они содержат только факт и время согласия, не включают рекламные или аналитические идентификаторы и хранятся не более 180 дней. До нажатия кнопки такой cookie не устанавливается.</p>
+    <p>Пользователь может удалить cookie и локальные записи через настройки браузера. После удаления баннер появится повторно. Ограничение localStorage в отдельных браузерах не мешает чтению архива.</p>
+    <h3>3. Данные формы правки</h3>
+    <p>Имя или роль, контакт, ссылка и текст комментария обрабатываются только в открытой вкладке для составления обращения. Автономная версия не имеет сервера, не передаёт эти сведения владельцу или третьим лицам и не сохраняет их после закрытия страницы. Копирование, скачивание и последующая отправка выполняются по инициативе пользователя.</p>
+    <h3>4. Цели и правовые основания</h3>
+    <p>Техническое согласие сохраняется для запоминания выбора пользователя. Если владелец впоследствии подключит отправку обращений, ему потребуется отдельно определить цели, правовые основания, состав данных, сроки хранения, меры защиты и порядок отзыва согласия, а также обновить этот текст до начала обработки.</p>
+    <h3>5. Права пользователя</h3>
+    <p>Субъект персональных данных вправе запросить сведения об обработке, потребовать уточнения, блокирования или удаления данных и отозвать согласие в порядке, предусмотренном законодательством РФ. Для подготовки запроса можно воспользоваться формой правки; фактический канал отправки должен быть опубликован владельцем проекта.</p>
+    <h3>6. Внешние ресурсы</h3>
+    <p>Ссылки на СМИ и DonationAlerts ведут на внешние сайты с собственными политиками обработки данных. «МедиаАрхив» не получает от них данные в автономной версии. Переход по внешней ссылке совершается пользователем самостоятельно.</p>
+    <p class="legal-version">Шаблон не является юридической консультацией и не заменяет обязательные действия оператора по локализации, учёту и защите персональных данных при их фактической обработке.</p>
+  </section>`;
+}
+
+function donationContent() {
+  return `<section>
+    <p class="kicker">Добровольная поддержка</p>
+    <h2 id="modal-title">Поддержать развитие архива</h2>
+    <p>Пожертвование является добровольным и безвозмездным. Оно направляется на техническое развитие, проверку источников, доступность и сохранение архива. Поддержка не является оплатой товаров или услуг и не влияет на содержание материалов, статусы событий или доступ к сайту.</p>
+    <div class="callout"><p>Не указывайте в назначении платежа персональные данные третьих лиц и не используйте пожертвование для передачи оценочных сообщений.</p><p>В этой демонстрационной версии ссылка ведёт на главную страницу DonationAlerts. Перед публикацией владельцу архива необходимо заменить её на свою подтверждённую страницу приёма пожертвований.</p></div>
+    <div class="article-actions"><a class="button button-primary" href="https://www.donationalerts.com/" target="_blank" rel="noopener noreferrer">Перейти на DonationAlerts ${arrowIcon}</a><button class="button" type="button" data-close>Закрыть</button></div>
+  </section>`;
+}
+
+function correctionContent(selectedId = "") {
+  const options = [`<option value="general">Общий вопрос редакционной политики</option>`, ...people.map(person => `<option value="${escapeHTML(person.id)}" ${person.id === selectedId ? "selected" : ""}>${escapeHTML(person.name)} — ${escapeHTML(person.eventTitle)}</option>`)].join("");
+  return `<section>
+    <p class="kicker">Право на ответ и уточнение</p>
+    <h2 id="modal-title">Предложить правку / Официальный комментарий</h2>
+    <p>Укажите конкретный фрагмент, приложите ссылку на первоисточник и сформулируйте предлагаемое уточнение. Представителю персоны следует обозначить свой статус и оставить канал для подтверждения полномочий.</p>
+    <div class="callout"><p>Автономная версия не отправляет данные на сервер. Кнопка ниже подготовит обращение, которое можно скопировать или скачать. Фактический контакт редакции должен быть указан владельцем архива перед публичным запуском.</p></div>
+    <form class="form-grid" id="correction-form">
+      <div class="form-field form-field-full"><label for="correction-material">Материал</label><select id="correction-material" name="material" required>${options}</select></div>
+      <div class="form-field"><label for="correction-name">Имя / организация и роль *</label><input id="correction-name" name="name" required maxlength="120" autocomplete="name" placeholder="Например: представитель пресс-службы"></div>
+      <div class="form-field"><label for="correction-contact">Контакт для ответа</label><input id="correction-contact" name="contact" maxlength="160" autocomplete="email" placeholder="Email или иной публичный канал"></div>
+      <div class="form-field form-field-full"><label for="correction-source">Ссылка на источник или официальное заявление</label><input id="correction-source" name="source" type="url" inputmode="url" placeholder="https://…"><span class="form-hint">Допускаются только адреса с протоколом http:// или https://.</span></div>
+      <div class="form-field form-field-full"><label for="correction-text">Суть правки или официальный комментарий *</label><textarea id="correction-text" name="comment" required minlength="20" maxlength="5000" placeholder="Какое утверждение требует уточнения и почему? Приведите нейтральную формулировку и подтверждающий контекст."></textarea><span class="form-hint">От 20 до 5000 знаков. Не включайте персональные данные частных лиц.</span></div>
+      <div class="form-actions"><button class="button button-primary" type="submit">Подготовить обращение</button><button class="button" type="button" data-close>Отмена</button></div>
+      <div class="appeal-result" id="appeal-result" hidden><h3>Текст обращения</h3><p class="form-hint">Данные не отправлены. Проверьте текст и передайте его владельцу архива через подтверждённый канал связи.</p><pre id="appeal-text"></pre><div class="form-actions"><button class="button button-primary" type="button" id="copy-appeal">Скопировать текст</button><button class="button" type="button" id="download-appeal">Скачать .txt</button></div></div>
+    </form>
+  </section>`;
+}
+
+function setRecordHash(id) {
+  try {
+    const url = new URL(window.location.href);
+    url.hash = id ? `record=${encodeURIComponent(id)}` : "";
+    history.replaceState(null, "", url.href);
+  } catch { /* Для отдельных локальных схем история может быть недоступна. */ }
+}
+
+function recordIdFromHash() {
+  const match = window.location.hash.match(/^#record=(.+)$/);
+  if (!match) return null;
+  try { return decodeURIComponent(match[1]); } catch { return match[1]; }
+}
+
+function showModal(type, recordId = "", options = {}) {
+  const person = people.find(item => item.id === recordId);
+  const isArticle = type === "article" && Boolean(person);
+  if (type === "article" && !isArticle) return;
+  if (!modal.open) lastTrigger = document.activeElement;
+  if (type === "correction" && modal.open && modal.classList.contains("dialog-article") && currentRecordId) {
+    returnArticleId = currentRecordId;
+    returnArticleScroll = modal.scrollTop;
+  } else if (isArticle || !options.keepReturn) {
+    returnArticleId = null;
+  }
+  modal.classList.toggle("dialog-article", isArticle);
+  currentRecordId = isArticle ? person.id : null;
+  if (isArticle) {
+    modalLabel.textContent = `Запись ${String(people.indexOf(person) + 1).padStart(2, "0")} из ${people.length}`;
+    modalBody.innerHTML = articleContent(person);
+    if (options.updateHash !== false) setRecordHash(person.id);
+  } else {
+    const content = {
+      editorial: ["Редакционная политика", editorialContent],
+      privacy: ["Конфиденциальность", privacyContent],
+      donation: ["Поддержка проекта", donationContent],
+      correction: ["Редакционная связь", () => correctionContent(recordId)]
+    }[type];
+    if (!content) return;
+    modalLabel.textContent = content[0];
+    modalBody.innerHTML = content[1]();
+  }
+  if (!modal.open) modal.showModal();
+  const targetScroll = options.restoreScroll || 0;
+  modal.scrollTop = targetScroll;
+  modalBody.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  const focusTarget = modal.querySelector(isArticle ? ".article-back" : ".dialog-close");
+  if (focusTarget) focusTarget.focus({ preventScroll: true });
+  requestAnimationFrame(() => { modal.scrollTop = targetScroll; modalBody.scrollTop = 0; });
+}
+
+function showToast(message) {
+  clearTimeout(toastTimer);
+  (modal.open ? modal : document.body).appendChild(toast);
+  toast.textContent = message;
+  toast.classList.add("visible");
+  toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+}
+
+async function copyText(text, successMessage = "Текст обращения скопирован") {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      (modal.open ? modal : document.body).appendChild(helper);
+      helper.focus();
+      helper.select();
+      const copied = document.execCommand("copy");
+      helper.remove();
+      if (!copied) throw new Error("copy-unavailable");
+    }
+    showToast(successMessage);
+    return true;
+  } catch {
+    showToast("Не удалось скопировать автоматически");
+    return false;
+  }
+}
+
+async function shareRecord(id, button) {
+  if (!people.some(item => item.id === id)) return;
+  const url = new URL(window.location.href);
+  url.hash = `record=${encodeURIComponent(id)}`;
+  const copied = await copyText(url.href, "Ссылка скопирована!");
+  if (copied && button) {
+    const label = button.querySelector("span");
+    if (label) {
+      const original = label.textContent;
+      label.textContent = "Ссылка скопирована!";
+      setTimeout(() => { if (label.isConnected) label.textContent = original; }, 2200);
+    }
+  }
+}
+
+function prepareAppeal(form) {
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const person = people.find(item => item.id === data.get("material"));
+  const material = person ? `${person.name} — ${person.eventTitle}` : "Общий вопрос редакционной политики";
+  const text = [
+    "ОБРАЩЕНИЕ В РЕДАКЦИЮ «МЕДИААРХИВ»",
+    `Подготовлено: ${new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeStyle: "short" }).format(new Date())}`,
+    "",
+    `Материал: ${material}`,
+    `Отправитель / роль: ${String(data.get("name")).trim()}`,
+    `Контакт для ответа: ${String(data.get("contact")).trim() || "не указан"}`,
+    `Источник: ${String(data.get("source")).trim() || "не указан"}`,
+    "",
+    "СУТЬ ПРАВКИ / ОФИЦИАЛЬНЫЙ КОММЕНТАРИЙ",
+    String(data.get("comment")).trim(),
+    "",
+    "Обращение подготовлено локально в автономной версии сайта; автоматическая отправка не выполнялась."
+  ].join("\n");
+  document.getElementById("appeal-text").textContent = text;
+  const result = document.getElementById("appeal-result");
+  result.hidden = false;
+  result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+
+function downloadAppeal() {
+  const text = document.getElementById("appeal-text")?.textContent;
+  if (!text) return;
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Обращение_в_МедиаАрхив.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Файл обращения подготовлен");
+}
+
+const CONSENT_KEY = "mediaArchiveConsent";
+const CONSENT_MAX_AGE = 180 * 24 * 60 * 60;
+
+function readConsent() {
+  try {
+    const value = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+    if (value?.accepted && Number.isFinite(value.time) && Date.now() - value.time < CONSENT_MAX_AGE * 1000) return true;
+  } catch { /* Локальное хранилище может быть недоступно; сайт продолжит работать. */ }
+  return document.cookie.split(";").some(item => item.trim() === `${CONSENT_KEY}=1`);
+}
+
+function acceptCookies() {
+  const value = JSON.stringify({ accepted: true, time: Date.now(), version: 1 });
+  try { localStorage.setItem(CONSENT_KEY, value); } catch { /* Достаточно технического cookie. */ }
+  document.cookie = `${CONSENT_KEY}=1; max-age=${CONSENT_MAX_AGE}; path=/; SameSite=Lax`;
+  cookieBanner.hidden = true;
+  document.body.classList.remove("cookie-visible");
+  showToast("Выбор сохранён на 180 дней");
+}
+
+document.addEventListener("click", event => {
+  const target = event.target;
+  const shareButton = target.closest("[data-share]");
+  if (shareButton) { shareRecord(shareButton.dataset.share, shareButton); return; }
+  const openButton = target.closest("[data-open]");
+  if (openButton) { showModal(openButton.dataset.open); return; }
+  const closeButton = target.closest("[data-close]");
+  if (closeButton && modal.open) { modal.close(); return; }
+  const correctionButton = target.closest("[data-correction-for]");
+  if (correctionButton) { showModal("correction", correctionButton.dataset.correctionFor); return; }
+  const readButton = target.closest("[data-read]");
+  if (readButton) { showModal("article", readButton.dataset.read); return; }
+  const card = target.closest("[data-record]");
+  if (card && recordsElement.contains(card)) { showModal("article", card.dataset.record); return; }
+  const quickTag = target.closest("[data-quick-tag]");
+  if (quickTag) {
+    activeFilter = "all";
+    syncFilterButtons();
+    searchInput.value = quickTag.dataset.quickTag;
+    renderRecords();
+    document.getElementById("archive").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    return;
+  }
+  const resetButton = target.closest("[data-reset-filters], #reset-filters");
+  if (resetButton) {
+    const isEmptyReset = resetButton.id === "reset-filters";
+    activeFilter = "all";
+    searchInput.value = "";
+    syncFilterButtons();
+    renderRecords();
+    if (isEmptyReset) {
+      searchInput.focus({ preventScroll: true });
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return;
+  }
+  if (target.closest("#copy-appeal")) {
+    copyText(document.getElementById("appeal-text")?.textContent || "");
+    return;
+  }
+  if (target.closest("#download-appeal")) downloadAppeal();
+});
+
+searchInput.addEventListener("input", renderRecords);
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    document.getElementById("archive").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+});
+clearSearchButton.addEventListener("click", () => { searchInput.value = ""; renderRecords(); searchInput.focus(); });
+document.querySelectorAll("[data-filter]").forEach(button => {
+  const filter = button.dataset.filter;
+  const count = filter === "all" ? people.length : people.filter(person => person.status === filter).length;
+  const countElement = button.querySelector(".filter-count");
+  if (countElement) countElement.textContent = String(count);
+  button.addEventListener("click", () => {
+    activeFilter = filter;
+    syncFilterButtons();
+    renderRecords();
+  });
+});
+
+modalBody.addEventListener("submit", event => {
+  if (event.target.id === "correction-form") {
+    event.preventDefault();
+    prepareAppeal(event.target);
+  }
+});
+
+modal.addEventListener("click", event => {
+  if (event.target !== modal || modal.classList.contains("dialog-article")) return;
+  const bounds = modal.getBoundingClientRect();
+  const outside = event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  if (outside) modal.close();
+});
+modal.addEventListener("close", () => {
+  if (returnArticleId) {
+    const id = returnArticleId;
+    const scrollTop = returnArticleScroll;
+    returnArticleId = null;
+    showModal("article", id, { updateHash: false, restoreScroll: scrollTop });
+    return;
+  }
+  document.body.style.overflow = "";
+  currentRecordId = null;
+  if (recordIdFromHash()) setRecordHash(null);
+  if (lastTrigger && lastTrigger.isConnected && typeof lastTrigger.focus === "function") {
+    lastTrigger.focus({ preventScroll: true });
+  }
+});
+window.addEventListener("hashchange", () => {
+  const id = recordIdFromHash();
+  if (id && people.some(item => item.id === id)) {
+    if (!modal.open || currentRecordId !== id || !modal.classList.contains("dialog-article")) {
+      returnArticleId = null;
+      showModal("article", id, { updateHash: false });
+    }
+  } else if (modal.open && modal.classList.contains("dialog-article") && !returnArticleId) {
+    modal.close();
+  }
+});
+document.getElementById("accept-cookies").addEventListener("click", acceptCookies);
+
+document.addEventListener("keydown", event => {
+  const target = event.target;
+  const isTyping = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target?.isContentEditable;
+  if (event.key === "/" && !isTyping && !modal.open) {
+    event.preventDefault();
+    searchInput.focus({ preventScroll: true });
+    searchInput.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  }
+  if (event.key === "Escape" && target === searchInput && searchInput.value) {
+    searchInput.value = "";
+    renderRecords();
+  }
+});
+
+document.getElementById("header-record-count").textContent = String(people.length);
+document.getElementById("header-record-noun").textContent = pluralizeRu(people.length, ["запись", "записи", "записей"]);
+document.getElementById("total-records").textContent = String(people.length);
+document.getElementById("total-sources").textContent = String(people.reduce((total, person) => total + person.sources.length, 0));
+if (readConsent()) { cookieBanner.hidden = true; document.body.classList.remove("cookie-visible"); }
+renderRecords();
+const initialRecordId = recordIdFromHash();
+if (initialRecordId && people.some(item => item.id === initialRecordId)) {
+  showModal("article", initialRecordId, { updateHash: false });
+}
+</script>
+</body>
+</html>
