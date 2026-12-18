@@ -124,14 +124,31 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
 .record-card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease)}
 .record-card:hover{transform:translateY(-5px);border-color:#cfc9bc;box-shadow:var(--shadow-hover)}
 .record-card:has(.card-open:focus-visible){border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,64,45,.12),var(--shadow-hover)}
+.media-photo{margin:0;min-width:0}
+.photo-stage{position:relative;width:100%;overflow:hidden;background:var(--wash)}
+.photo-img{display:block}
+.photo-fallback{position:absolute;inset:0;overflow:hidden;z-index:1}
+.photo-fallback svg{width:100%;height:100%;display:block}
+.media-photo.is-fallback .photo-credit{display:none}
+.card-media{position:relative}
+.card-media .photo-stage{height:275px;overflow:hidden;background:var(--wash)}
+
+.card-media .photo-backdrop{display:none}
+.card-media .photo-img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.card-media .photo-credit{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:24px 16px 10px;background:linear-gradient(to top,rgba(18,17,15,.82),transparent);color:#fff;font-size:10.5px;line-height:1.35;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.record-card:hover .card-media .photo-credit,.record-card:focus-within .card-media .photo-credit{opacity:1}
+
+.card-media.is-loaded+.card-body{padding-top:16px}
+.article-photo{margin:0 0 26px}
+.article-photo .photo-stage{width:100%;display:flex;justify-content:center;align-items:center;overflow:hidden;background:#f3f1ec;border-radius:12px}
+.article-photo.is-fallback .photo-stage{height:clamp(230px,30vw,420px)}
+.article-photo .photo-img{width:auto;max-width:100%;max-height:460px;height:auto;object-fit:contain;border-radius:10px}
+.article-photo .photo-credit{margin-top:9px;font-size:12px;line-height:1.45;color:var(--muted)}
 .card-body{padding:20px 22px 18px;display:flex;flex-direction:column;flex:1;min-width:0}
 .card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-size:12px;color:var(--muted)}
 .card-index{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#928e85}
 .card-date{font-weight:500;white-space:nowrap}
-.card-person{display:flex;align-items:center;gap:13px;min-width:0}
-.avatar{width:52px;height:52px;flex:none;border-radius:14px;overflow:hidden;border:1px solid rgba(27,26,24,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.avatar svg{width:100%;height:100%}
-.card-person-text{min-width:0}
+.card-person{display:block;min-width:0}
 .card-title{font-family:var(--font-display);font-size:23px;font-weight:600;line-height:1.18;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
 .card-field{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
 .card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
@@ -345,6 +362,8 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
   .records-status{justify-content:flex-start}
   .records{grid-template-columns:1fr;gap:16px}
   .card-body{padding:18px 18px 16px}
+  .card-media .photo-credit{padding:7px 18px 0;font-size:10px}
+  .card-media.is-loaded+.card-body{padding-top:14px}
   .card-title{font-size:22px}
   .card-footer{padding:12px 14px 12px 18px}
   .card-open::after{inset:0}
@@ -415,10 +434,14 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
     </div>
     <div class="header-actions">
       <button class="text-button header-about" type="button" data-open="editorial">О проекте</button>
-      <a class="button button-donate" href="https://www.donationalerts.com/" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект на DonationAlerts" title="Добровольная поддержка проекта на DonationAlerts">
+           <a class="button button-donate" href="ВАША_ССЫЛКА_CLOUDTIPS" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект из России через CloudTips" title="Добровольная поддержка проекта (РФ · СБП и карты)">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.8-7.5 10.2-7.5 10.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 11.5h2l1.2-2 1.6 4 1.2-2h1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="support-full">Поддержать проект</span><span class="support-short">Поддержать</span>
+        <span class="support-full">Поддержать (РФ)</span><span class="support-short">Донат РФ</span>
       </a>
+      <a class="button button-outline" href="ВАША_ССЫЛКА_DONATIONALERTS" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект из-за рубежа через DonationAlerts" title="Добровольная поддержка проекта (зарубежные карты)">
+        <span class="support-full">Мир · DonationAlerts</span><span class="support-short">Мир</span>
+      </a>
+
     </div>
   </div>
 </header>
@@ -482,7 +505,7 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
   <div class="container archive-layout" id="archive">
     <section aria-labelledby="records-title">
       <div class="records-head">
-        <div><p class="section-kicker">Открытый каталог</p><h2 id="records-title">Картотека событий</h2></div>
+        <div><p class="section-kicker">Открытый каталог</p><h2 id="records-title">Хроника событий</h2></div>
         <div class="records-status"><span class="result-count" id="result-count" role="status" aria-live="polite">Показано 17 материалов</span><button class="reset-button" id="toolbar-reset" type="button" data-reset-filters hidden>Сбросить</button></div>
       </div>
       <div class="records" id="records"></div>
@@ -529,7 +552,7 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
         <a class="footer-link" href="https://www.donationalerts.com/" target="_blank" rel="noopener noreferrer">DonationAlerts — прямая ссылка ↗</a>
       </nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 МедиаАрхив. Автономная справочная версия.</span><span>Фотографии не используются · SVG-аватары созданы программно</span></div>
+    <div class="footer-bottom"><span>© 2026 МедиаАрхив. Автономная справочная версия.</span><span>Фотографии и кадры публикуются с указанием источника · SVG-монограммы — при недоступности файла</span></div>
   </div>
 </footer>
 
@@ -559,6 +582,9 @@ const STATUS = {
 const people = [
   {
     id: "eldar-dzharakhov-2026",
+    image: "img/dzharakhov.jpg",
+    imagePosition: "center 18%",
+    imageCredit: "Фото: Okras / Wikimedia Commons (CC BY-SA 4.0)",
     name: "Эльдар Джарахов",
     initials: "ЭД",
     field: "Видеоблогер, музыкант",
@@ -595,6 +621,9 @@ const people = [
   },
   {
     id: "amiran-sardarov-2026",
+    image: "img/sardarov.jpg",
+    imagePosition: "center 20%",
+    imageCredit: "Кадр из видео на официальном YouTube-канале Амирана Сардарова",
     name: "Амиран Сардаров",
     initials: "АС",
     field: "Видеоблогер, продюсер",
@@ -632,6 +661,9 @@ const people = [
   },
   {
     id: "alexey-shcherbakov-2026",
+    image: "img/scherbakov.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из публичного интервью на YouTube / открытые источники",
     name: "Алексей Щербаков",
     initials: "АЩ",
     field: "Стендап-комик",
@@ -668,6 +700,9 @@ const people = [
   },
   {
     id: "guram-amaryan-2026",
+    image: "img/amaryan.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из публичного интервью на YouTube (октябрь 2026)",
     name: "Гурам Амарян",
     initials: "ГА",
     field: "Стендап-комик",
@@ -703,6 +738,9 @@ const people = [
   },
   {
     id: "anton-shastun-2026",
+    image: "img/shastun.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из выпуска шоу «Вписка» / YouTube-канал «ШАСТУН»",
     name: "Антон Шастун",
     initials: "АШ",
     field: "Телеведущий, комик",
@@ -737,6 +775,9 @@ const people = [
   },
   {
     id: "artemy-lebedev-2026",
+    image: "img/lebedev.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Фото: Wikimedia Commons (CC BY-SA)",
     name: "Артемий Лебедев",
     initials: "АЛ",
     field: "Дизайнер, блогер",
@@ -771,6 +812,9 @@ const people = [
   },
   {
     id: "ruslan-usachev-2026",
+    image: "img/usachev.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из выпуска на YouTube-канале UsachevShow",
     name: "Руслан Усачев",
     initials: "РУ",
     field: "Видеоблогер",
@@ -805,6 +849,9 @@ const people = [
   },
   {
     id: "timur-batrutdinov-2026",
+    image: "img/batrutdinov.jpg",
+    imagePosition: "center 10%",
+    imageCredit: "Фото: Wikimedia Commons (CC BY-SA)",
     name: "Тимур Батрутдинов",
     initials: "ТБ",
     field: "Комик, телеведущий",
@@ -839,6 +886,9 @@ const people = [
   },
   {
     id: "alexey-zhidkovsky-2026",
+    image: "img/zhidkovskiy.jpg",
+    imagePosition: "35% 18%",
+    imageCredit: "Кадр из публичного интервью на YouTube (октябрь 2026)",
     name: "Алексей Жидковский",
     initials: "АЖ",
     field: "Блогер, инфлюенсер",
@@ -873,6 +923,9 @@ const people = [
   },
   {
     id: "maxim-obushenkov-2026",
+    image: "img/obushenkov.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из публичного интервью на YouTube / открытые источники",
     name: "Максим Обушенков",
     initials: "МО",
     field: "Предприниматель, основатель Revyline",
@@ -907,6 +960,9 @@ const people = [
   },
   {
     id: "yan-zubkov-2026",
+    image: "img/zubkov.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из открытого выпуска на YouTube-канале комика",
     name: "Ян Зубков",
     initials: "ЯЗ",
     field: "Стендап-комик",
@@ -941,6 +997,9 @@ const people = [
   },
   {
     id: "ivan-okhlobystin-2026",
+    image: "img/ohlobystin.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Фото: Wikimedia Commons (CC BY-SA)",
     name: "Иван Охлобыстин",
     initials: "ИО",
     field: "Актёр, сценарист",
@@ -976,6 +1035,9 @@ const people = [
   },
   {
     id: "ptakha-2026",
+    image: "img/ptaha.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из интервью на YouTube-канале «Юлия Прудько» (декабрь 2026)",
     name: "Птаха (Давид Нуриев)",
     initials: "ПН",
     field: "Рэп-исполнитель",
@@ -1010,6 +1072,9 @@ const people = [
   },
   {
     id: "nurlan-saburov-2026",
+    image: "img/saburov.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр с официального YouTube-канала Нурлана Сабурова",
     name: "Нурлан Сабуров",
     initials: "НС",
     field: "Стендап-комик",
@@ -1044,6 +1109,9 @@ const people = [
   },
   {
     id: "akmal-mirzo-2026",
+    image: "img/mirzo.jpg",
+    imagePosition: "62% 15%",
+    imageCredit: "Кадр с официального YouTube-канала Akmal Mirzo",
     name: "Акмаль Мирзо",
     initials: "АМ",
     field: "Телеведущий, блогер",
@@ -1077,6 +1145,9 @@ const people = [
   },
   {
     id: "danila-poperechny-2026",
+    image: "img/poperechny.jpg",
+    imagePosition: "center 18%",
+    imageCredit: "Фото: Wikimedia Commons (CC BY-SA). Признан Минюстом РФ иностранным агентом",
     name: "Данила Поперечный",
     foreignAgentName: "Поперечный Данила Алексеевич",
     initials: "ДП",
@@ -1115,6 +1186,9 @@ const people = [
   },
   {
     id: "ruslan-tushentsov-2026",
+    image: "img/cmh.jpg",
+    imagePosition: "center 15%",
+    imageCredit: "Кадр из публичного интервью на YouTube / открытые источники",
     name: "Руслан Тушенцов (CMH)",
     initials: "РТ",
     field: "Видеоблогер, рэп-исполнитель",
@@ -1225,15 +1299,68 @@ function avatar(person, index) {
     gray: { bg: "#ecebe7", accent: "#6d6a63", ink: "#262521" }
   };
   const tone = palettes[statusView(person, false).tone] || palettes.gray;
-  const offset = 10 + (index % 5) * 3;
-  return `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-    <rect width="64" height="64" fill="${tone.bg}"/>
-    <circle cx="52" cy="12" r="24" fill="none" stroke="${tone.accent}" stroke-width="1" opacity=".3"/>
-    <circle cx="52" cy="12" r="17" fill="none" stroke="${tone.accent}" stroke-width="1" opacity=".2"/>
-    <path d="M6 ${52 - offset / 4} 58 ${44 + offset / 3}" stroke="${tone.ink}" stroke-width=".8" opacity=".12"/>
-    <rect x="47" y="46" width="6" height="6" rx="1.8" fill="${tone.accent}"/>
-    <text x="30" y="40" text-anchor="middle" fill="${tone.ink}" font-family="Playfair Display, Georgia, serif" font-size="23" font-weight="600">${escapeHTML(person.initials)}</text>
+  const shift = (index % 5) * 14;
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="640" height="260" fill="${tone.bg}"/>
+    <circle cx="${548 - shift}" cy="36" r="168" fill="none" stroke="${tone.accent}" stroke-width="1.4" opacity=".26"/>
+    <circle cx="${548 - shift}" cy="36" r="118" fill="none" stroke="${tone.accent}" stroke-width="1.2" opacity=".2"/>
+    <circle cx="${548 - shift}" cy="36" r="70" fill="${tone.accent}" opacity=".08"/>
+    <path d="M0 216 640 148M0 232 640 164" stroke="${tone.ink}" stroke-width="1" opacity=".1"/>
+    <text x="322" y="158" text-anchor="middle" fill="${tone.ink}" font-family="Playfair Display, Georgia, serif" font-size="104" font-weight="600" letter-spacing="0">${escapeHTML(person.initials)}</text>
+    <text x="320" y="204" text-anchor="middle" fill="${tone.ink}" opacity=".64" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.6">МЕДИААРХИВ · ЗАПИСЬ ${String(index + 1).padStart(2, "0")}</text>
   </svg>`;
+}
+
+function onPhotoLoad(img) {
+  const figure = img.closest(".media-photo");
+  if (!figure) return;
+  figure.classList.add("is-loaded");
+  figure.classList.remove("is-fallback");
+  img.hidden = false;
+  const backdrop = figure.querySelector(".photo-backdrop");
+  if (backdrop) {
+    if (backdrop.getAttribute("src") !== img.getAttribute("src")) backdrop.setAttribute("src", img.getAttribute("src"));
+    backdrop.hidden = false;
+  }
+  const credit = figure.querySelector(".photo-credit");
+  if (credit) credit.hidden = false;
+  const fallback = figure.querySelector(".photo-fallback");
+  if (fallback) fallback.hidden = true;
+}
+
+function onPhotoError(img) {
+  const figure = img.closest(".media-photo");
+  if (!figure) return;
+  figure.classList.remove("is-loaded");
+  figure.classList.add("is-fallback");
+  img.hidden = true;
+  const backdrop = figure.querySelector(".photo-backdrop");
+  if (backdrop) backdrop.hidden = true;
+  const credit = figure.querySelector(".photo-credit");
+  if (credit) credit.hidden = true;
+  const fallback = figure.querySelector(".photo-fallback");
+  if (fallback) fallback.hidden = false;
+}
+
+function initPhotoFigures(root) {
+  root.querySelectorAll(".media-photo .photo-img").forEach(img => {
+    if (!img.complete) return;
+    if (img.naturalWidth > 0) onPhotoLoad(img);
+    else onPhotoError(img);
+  });
+}
+
+function photoFigure(person, variant) {
+  const index = people.indexOf(person);
+  const backdrop = variant === "card-media" ? `<img class="photo-backdrop" src="${escapeHTML(person.image || "")}" alt="" aria-hidden="true" onerror="this.hidden = true" hidden>` : "";
+  return `<figure class="media-photo ${variant} is-fallback">
+    <div class="photo-stage">
+      ${backdrop}
+      <img class="photo-img" src="${escapeHTML(person.image || "")}" alt="${escapeHTML(person.name)}" onload="onPhotoLoad(this)" onerror="onPhotoError(this)" hidden>
+      <div class="photo-fallback">${avatar(person, index)}</div>
+    </div>
+    <figcaption class="photo-credit" hidden>${escapeHTML(person.imageCredit || "")}</figcaption>
+  </figure>`;
 }
 
 function foreignAgentNotice(person) {
@@ -1251,14 +1378,12 @@ function recordCard(person) {
   const sourcesText = `${count} ${pluralizeRu(count, ["источник", "источника", "источников"])} СМИ`;
   const primaryText = person.primarySource.url ? "Есть первоисточник" : "Нет прямой ссылки";
   return `<article class="record-card" data-record="${id}" aria-labelledby="title-${id}">
+    ${photoFigure(person, "card-media")}
     <div class="card-body">
       <div class="card-meta"><span class="card-index">Запись № ${String(index + 1).padStart(2, "0")}</span><time class="card-date">${escapeHTML(person.eventDate)}</time></div>
       <div class="card-person">
-        <div class="avatar">${avatar(person, index)}</div>
-        <div class="card-person-text">
-          <h3 class="card-title" id="title-${id}">${escapeHTML(person.name)}</h3>
-          <p class="card-field">${escapeHTML(person.field)}</p>
-        </div>
+        <h3 class="card-title" id="title-${id}">${escapeHTML(person.name)}</h3>
+        <p class="card-field">${escapeHTML(person.field)}</p>
       </div>
       <div class="card-badges">
         <span class="status status-${badge.tone}" title="${escapeHTML(person.statusLabel || STATUS[person.status])}">${escapeHTML(badge.label)}</span>
@@ -1313,6 +1438,7 @@ function renderRecords() {
     return;
   }
   recordsElement.innerHTML = filtered.map(recordCard).join("");
+  initPhotoFigures(recordsElement);
 }
 
 function sourceDomain(url) {
@@ -1339,6 +1465,7 @@ function articleContent(person) {
       <span class="status status-${badge.tone}">${escapeHTML(badge.label)}</span>
     </div>
     ${foreignAgentNotice(person)}
+    ${photoFigure(person, "article-photo")}
     <div class="article-rule" aria-hidden="true"></div>
     <section class="article-section">
       <h3>Суть события</h3>
@@ -1479,6 +1606,7 @@ function showModal(type, recordId = "", options = {}) {
   if (isArticle) {
     modalLabel.textContent = `Запись ${String(people.indexOf(person) + 1).padStart(2, "0")} из ${people.length}`;
     modalBody.innerHTML = articleContent(person);
+    initPhotoFigures(modalBody);
     if (options.updateHash !== false) setRecordHash(person.id);
   } else {
     const content = {
