@@ -200,21 +200,20 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
 .footer-nav .text-button:hover,.footer-nav a.footer-link:hover{color:#fff;transform:translateX(3px)}
 .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:22px;color:#9d9a92;font-size:12px}
 
-.dialog{width:min(780px,calc(100% - 32px));max-height:min(90dvh,900px);border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 32px 80px -20px rgba(0,0,0,.36);padding:0;overflow:hidden}
-.dialog[open]{display:flex;flex-direction:column;animation:dialog-in .22s var(--ease)}
-.dialog::backdrop{background:rgba(24,22,18,.55);backdrop-filter:blur(4px)}
-.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:14px 24px;background:rgba(247,246,242,.96);flex:none}
-.dialog-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dialog{inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none;padding:0;overflow-y:auto;overscroll-behavior:contain}
+.dialog[open]{display:block;animation:article-in .24s var(--ease)}
+.dialog::backdrop{background:var(--paper);backdrop-filter:none}
+.dialog-header{position:sticky;z-index:20;top:0;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px max(24px,calc((100% - 820px)/2));background:rgba(247,246,242,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.dialog-label{display:block;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
 .dialog-close{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);transition:background-color .2s,border-color .2s}
 .dialog-close:hover{background:var(--wash);border-color:var(--line-strong)}
 .dialog-close svg{width:18px;height:18px}
-.dialog-body{overflow-y:auto;overscroll-behavior:contain;padding:30px 40px 40px}
+.dialog-body{width:min(100% - 48px,820px);margin:0 auto;padding:48px 0 96px;overflow:visible;overscroll-behavior:auto}
 .dialog-body h2{font-family:var(--font-display);font-size:clamp(29px,4vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.14;margin-bottom:10px}
 .dialog-body h3{font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:-.015em;margin:28px 0 10px;line-height:1.25}
 .dialog-body p{font-size:15px;line-height:1.7;color:var(--ink-soft);margin-bottom:12px}
 .dialog-body ul:not(.source-list),.dialog-body ol:not(.timeline){margin:0 0 18px 22px;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
 .dialog-body li+li{margin-top:7px}
-.article-back{display:none}
 .legal-version{font-size:12.5px;color:var(--muted);margin-bottom:22px}
 .callout{background:#f0efe9;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:15px 18px;margin:20px 0}
 .callout p{font-size:13.5px;line-height:1.65;margin:0}
@@ -232,15 +231,8 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
 .appeal-result h3{margin-top:0}
 .appeal-result pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:280px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0 16px}
 
-.dialog.dialog-article{inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;background:var(--paper);box-shadow:none;overflow-y:auto;overscroll-behavior:contain;padding:0}
-.dialog.dialog-article[open]{display:block;animation:article-in .24s var(--ease)}
-.dialog-article::backdrop{background:var(--paper);backdrop-filter:none}
-.dialog-article .dialog-header{position:sticky;z-index:20;top:0;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px max(24px,calc((100% - 820px)/2));background:rgba(247,246,242,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.article-back{align-items:center;gap:8px;min-height:42px;border:0;border-radius:10px;background:transparent;padding:8px 14px;margin-left:-14px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;white-space:nowrap;transition:background-color .2s,color .2s}
+.article-back{display:inline-flex;align-items:center;gap:8px;min-height:42px;border:0;border-radius:10px;background:transparent;padding:8px 14px;margin-left:-14px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;white-space:nowrap;transition:background-color .2s,color .2s}
 .article-back:hover{background:#eae8e1;color:var(--accent-ink)}
-.dialog-article .article-back{display:inline-flex}
-.dialog-article .dialog-label{display:block;font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}
-.dialog-article .dialog-body{width:min(100% - 48px,820px);margin:0 auto;padding:48px 0 96px;overflow:visible;overscroll-behavior:auto}
 .article-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
 .article-eyebrow span+span{color:var(--muted);font-weight:500}
 .dialog-body .article-title{font-family:var(--font-display);font-size:clamp(38px,5.4vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.035em;max-width:20ch;margin:0 0 16px;color:var(--ink)}
@@ -312,7 +304,6 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
 .cookie-copy .text-button{min-height:28px;padding:0 2px;font-size:12.5px;color:var(--accent-ink);margin-left:8px;text-decoration:underline;text-underline-offset:3px}
 .cookie-banner .button{flex:none;min-height:36px;padding:7px 16px;border-radius:9px;font-size:12.5px}
 
-@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes article-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 @media (max-width:1140px){
@@ -374,17 +365,14 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
   .footer-grid{grid-template-columns:1fr;gap:28px}
   .site-footer{padding:40px 0 26px}
   .footer-bottom{flex-direction:column;gap:8px}
-  .dialog{width:calc(100% - 16px);max-height:92dvh;border-radius:16px}
-  .dialog-header{padding:12px 16px}
-  .dialog-body{padding:24px 20px 30px}
+  .dialog-header{min-height:60px;padding:9px 12px}
+  .dialog-label{display:none}
+  .dialog-body{width:calc(100% - 32px);padding:28px 0 64px}
   .form-grid{grid-template-columns:1fr;gap:14px}
   .form-field-full,.form-actions,.appeal-result{grid-column:1}
   .form-actions .button{width:100%}
   .form-field input,.form-field textarea,.form-field select{font-size:16px}
-  .dialog-article .dialog-header{min-height:60px;padding:9px 12px}
-  .dialog-article .dialog-label{display:none}
   .article-back{font-size:13.5px;padding:8px 10px;margin-left:0;min-height:40px}
-  .dialog-article .dialog-body{width:calc(100% - 32px);padding:28px 0 64px}
   .article-section{margin-bottom:36px}
   .essence-list p{font-size:16px;line-height:1.72}
   .essence-list p.dropcap::first-letter{font-size:50px}
@@ -413,7 +401,7 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
   .header-counter{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.site-header,.toolbar-wrap,.editorial-strip,.site-footer,.cookie-banner,.dialog-header,.article-actions,.article-end-back,.toast{display:none!important}.hero{padding:20px 0}.archive-layout{display:block;padding:20px 0}.records{display:block}.record-card{break-inside:avoid;margin-bottom:24px;box-shadow:none}.dialog[open]{position:static;width:100%;max-height:none;box-shadow:none}.dialog-body{overflow:visible;padding:0}}
+@media print{.site-header,.toolbar-wrap,.editorial-strip,.site-footer,.cookie-banner,.dialog-header,.article-actions,.article-end-back,.toast{display:none!important}.hero{padding:20px 0}.archive-layout{display:block;padding:20px 0}.records{display:block}.record-card{break-inside:avoid;margin-bottom:24px;box-shadow:none}.dialog[open]{position:static;width:100%;height:auto;max-height:none;box-shadow:none}.dialog-body{overflow:visible;padding:0}}
 </style>
 </head>
 <body class="cookie-visible">
@@ -438,8 +426,8 @@ h1{font-family:var(--font-display);font-size:clamp(40px,5.5vw,70px);font-weight:
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.8-7.5 10.2-7.5 10.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 11.5h2l1.2-2 1.6 4 1.2-2h1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="support-full">Поддержать (РФ)</span><span class="support-short">Донат РФ</span>
       </a>
-      <a class="button button-outline" href="ВАША_ССЫЛКА_DONATIONALERTS" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект из-за рубежа через DonationAlerts" title="Добровольная поддержка проекта (зарубежные карты)">
-        <span class="support-full">Мир · DonationAlerts</span><span class="support-short">Мир</span>
+      <a class="button button-outline" href="https://www.donationalerts.com/r/skandalwiki" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект из-за рубежа через DonationAlerts" title="Добровольная поддержка проекта (зарубежные карты)">
+        <span class="support-full">DonationAlerts</span><span class="support-short">Мир</span>
       </a>
 
     </div>
@@ -1517,7 +1505,7 @@ function editorialContent() {
     <h3>Принципы подготовки материалов</h3>
     <ul><li>использовать проверяемые открытые источники с датой и прямой ссылкой;</li><li>не выдавать обвинения, общественные петиции или запросы о проверке за доказанные факты;</li><li>предоставлять персоне отдельный раздел для позиции, опровержения и уточнения;</li><li>не воспроизводить оскорбления и детали, не необходимые для понимания события;</li><li>при ошибке исправлять текст и актуализировать статус материала.</li></ul>
     <h3>Маркировка иностранных агентов</h3>
-    <p>Для каждой персоны в данных предусмотрено поле <code>isForeignAgent: true/false</code>. При значении <code>true</code> карточка и статья автоматически получают отдельную маркировку. Перед реальной публикацией редакция обязана проверить статус и точное наименование по актуальному реестру Минюста РФ; отсутствие плашки в демонстрационном наборе не является самостоятельным юридическим заключением.</p>
+    <p>Редакция проекта соблюдает требования законодательства Российской Федерации. При упоминании лиц, включенных Министерством юстиции РФ в реестр иностранных агентов, в карточках и материалах архива размещается соответствующая обязательная маркировка.</p>
     <h3>Право на ответ</h3>
     <p>Персона или её уполномоченный представитель может предоставить официальный комментарий, ссылку на первоисточник и предложение о корректировке. Для подготовки такого обращения используйте форму «Предложить правку».</p>
     <div class="callout"><p>Этот текст — стартовый редакционный шаблон, а не юридическая консультация. Перед публичным запуском владельцу проекта следует адаптировать его к фактической модели работы и получить профессиональную правовую проверку.</p></div>
